@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Banco Arcano Aurora — Sistema Oficial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════════════════ */
+:root {
+  --void:         #050308;
+  --deep:         #0a0612;
+  --purple-abyss: #120820;
+  --purple-dark:  #1e0f35;
+  --purple-mid:   #2d1654;
+  --purple-rich:  #4a2080;
+  --violet:       #6b35c4;
+  --violet-b:     #8b5cf6;
+  --violet-glow:  #a78bfa;
+  --gold-dark:    #78540a;
+  --gold:         #c9860a;
+  --gold-b:       #f0ac1a;
+  --gold-shine:   #ffd700;
+  --gold-pale:    #ffe878;
+  --teal:         #0f766e;
+  --teal-glow:    #14b8a6;
+  --crimson:      #7f1d1d;
+  --crimson-b:    #dc2626;
+  --silver:       #c4b5fd;
+  --text-bright:  #f5f0ff;
+  --text-mid:     #c4b5fd;
+  --text-dim:     #7c6fa0;
+  --border-gold:  rgba(201,134,10,0.4);
+  --border-v:     rgba(107,53,196,0.5);
+  --glow-p:       rgba(139,92,246,0.3);
+  --glow-g:       rgba(240,172,26,0.25);
+  --sidebar-w:    260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;min-height:100vh;overflow-x:hidden;}
+
+/* ═══════════════════════════════════════════════════════
+   PARTICLE CANVAS
+═══════════════════════════════════════════════════════ */
+#particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bg-gradient{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(74,32,128,0.5) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(201,134,10,0.12) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 20% 90%,rgba(107,53,196,0.15) 0%,transparent 60%),var(--deep);z-index:0;}
+
+/* ═══════════════════════════════════════════════════════
+   NOTIFICATION
+═══════════════════════════════════════════════════════ */
+#notif{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:linear-gradient(135deg,rgba(30,15,53,0.98),rgba(74,32,128,0.96));border:1px solid var(--gold-b);border-radius:30px;padding:13px 28px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;color:var(--gold-pale);z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 24px rgba(240,172,26,.2);transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;}
+#notif.show{transform:translateX(-50%) translateY(0);}
+
+/* ═══════════════════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════════════════ */
+#login-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;}
+#login-screen.hidden{display:none;}
+.login-card{position:relative;background:linear-gradient(145deg,rgba(30,15,53,0.97),rgba(10,6,18,0.98));border:1px solid var(--border-gold);border-radius:24px;padding:48px 40px 40px;width:100%;max-width:420px;box-shadow:0 0 0 1px rgba(107,53,196,.2),0 20px 60px rgba(0,0,0,.7),0 0 80px rgba(74,32,128,.2),inset 0 1px 0 rgba(240,172,26,.1);}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-b),var(--violet-b),var(--gold-b),transparent);border-radius:24px 24px 0 0;}
+.login-crest{text-align:center;margin-bottom:8px;font-size:56px;filter:drop-shadow(0 0 20px rgba(240,172,26,.6)) drop-shadow(0 0 40px rgba(139,92,246,.4));animation:float 4s ease-in-out infinite;}
+.login-title{font-family:'Cinzel Decorative',serif;font-size:clamp(16px,4vw,22px);font-weight:900;text-align:center;background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine),var(--gold-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(201,134,10,.5));margin-bottom:4px;letter-spacing:.05em;}
+.login-sub{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--violet-glow);text-transform:uppercase;text-align:center;margin-bottom:36px;opacity:.85;}
+.login-divider{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.login-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--border-gold),transparent);}
+.login-divider i{color:var(--gold-b);font-size:14px;font-style:normal;}
+.field-lbl{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;color:var(--gold-b);text-transform:uppercase;margin-bottom:7px;opacity:.85;}
+.magic-input{width:100%;background:rgba(5,3,8,.85);border:1px solid var(--border-v);border-radius:10px;color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;font-size:15px;padding:13px 16px;outline:none;transition:all .3s;margin-bottom:18px;}
+.magic-input:focus{border-color:var(--violet-b);box-shadow:0 0 0 2px rgba(139,92,246,.2),0 0 16px rgba(139,92,246,.1);}
+.magic-input::placeholder{color:var(--text-dim);font-style:italic;}
+.btn-login{width:100%;padding:16px;background:linear-gradient(135deg,var(--purple-rich),var(--violet));color:var(--gold-pale);border:1px solid rgba(240,172,26,.3);border-radius:12px;font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:all .25s;box-shadow:0 4px 20px rgba(74,32,128,.5),inset 0 1px 0 rgba(255,255,255,.1);margin-top:4px;}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(74,32,128,.7),0 0 30px rgba(139,92,246,.2),inset 0 1px 0 rgba(255,255,255,.15);}
+.btn-login:active{transform:scale(.98);}
+.login-error{display:none;text-align:center;font-family:'Cinzel',serif;font-size:10px;color:#f87171;letter-spacing:.1em;margin-top:12px;padding:10px;background:rgba(127,29,29,.3);border:1px solid rgba(248,113,113,.2);border-radius:8px;}
+.login-error.show{display:block;animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}
+}
+
+/* ═══════════════════════════════════════════════════════
+   MAIN APP LAYOUT
+═══════════════════════════════════════════════════════ */
+#app{position:relative;z-index:1;display:none;min-height:100vh;}
+#app.show{display:flex;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);min-height:100vh;background:linear-gradient(180deg,rgba(18,8,32,.98) 0%,rgba(10,6,18,.99) 100%);border-right:1px solid var(--border-gold);display:flex;flex-direction:column;position:fixed;left:0;top:0;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,.5);}
+.sidebar-header{padding:28px 20px 20px;border-bottom:1px solid var(--border-gold);text-align:center;}
+.sidebar-crest{font-size:36px;filter:drop-shadow(0 0 12px rgba(240,172,26,.6));animation:float 4s ease-in-out infinite;margin-bottom:6px;}
+.sidebar-title{font-family:'Cinzel Decorative',serif;font-size:11px;font-weight:900;background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.04em;line-height:1.3;margin-bottom:3px;}
+.sidebar-sub{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.16em;color:var(--violet-glow);text-transform:uppercase;opacity:.8;}
+.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:10px;cursor:pointer;transition:all .25s;border:1px solid transparent;font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text-dim);text-transform:uppercase;position:relative;overflow:hidden;}
+.nav-item:hover{background:rgba(74,32,128,.3);color:var(--text-mid);border-color:rgba(107,53,196,.3);}
+.nav-item.active{background:linear-gradient(135deg,rgba(74,32,128,.6),rgba(107,53,196,.4));color:var(--gold-pale);border-color:rgba(240,172,26,.3);box-shadow:0 0 16px rgba(74,32,128,.3),inset 0 1px 0 rgba(255,255,255,.05);}
+.nav-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold-b),var(--violet-b));border-radius:0 2px 2px 0;}
+.nav-icon{font-size:17px;flex-shrink:0;}
+.sidebar-footer{padding:16px 12px;border-top:1px solid var(--border-v);}
+.btn-logout{width:100%;padding:12px;background:rgba(127,29,29,.4);color:#fca5a5;border:1px solid rgba(248,113,113,.3);border-radius:10px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.btn-logout:hover{background:rgba(127,29,29,.7);border-color:rgba(248,113,113,.5);}
+
+/* MAIN CONTENT */
+.main{flex:1;margin-left:var(--sidebar-w);padding:32px;min-height:100vh;max-width:calc(100% - var(--sidebar-w));}
+
+/* ═══════════════════════════════════════════════════════
+   SECTIONS (pages)
+═══════════════════════════════════════════════════════ */
+.section{display:none;}
+.section.active{display:block;animation:fadeIn .4s ease;}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:32px;}
+.page-header h1{font-family:'Cinzel Decorative',serif;font-size:clamp(18px,3vw,26px);font-weight:900;background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine),var(--gold-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(201,134,10,.4));margin-bottom:6px;}
+.page-header p{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--violet-glow);text-transform:uppercase;opacity:.8;}
+
+/* CARD */
+.card{background:linear-gradient(145deg,rgba(30,15,53,.9) 0%,rgba(10,6,18,.95) 100%);border:1px solid var(--border-gold);border-radius:16px;padding:24px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(107,53,196,.15),0 8px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(240,172,26,.08);}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-b),var(--violet-b),var(--gold-b),transparent);opacity:.6;}
+.card-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--gold-b);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border-gold);}
+.card-icon{font-size:18px;filter:drop-shadow(0 0 6px currentColor);}
+
+/* STAT CARDS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;}
+.stat-card{background:linear-gradient(145deg,rgba(30,15,53,.8),rgba(10,6,18,.9));border:1px solid var(--border-gold);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(74,32,128,.3);}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-b),transparent);opacity:.4;}
+.stat-value{font-family:'Cinzel Decorative',serif;font-size:clamp(20px,3vw,28px);font-weight:700;background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;filter:drop-shadow(0 0 8px rgba(201,134,10,.3));}
+.stat-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.16em;color:var(--text-dim);text-transform:uppercase;}
+.stat-icon{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:32px;opacity:.25;}
+
+/* HOUSE CARDS */
+.houses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.house-card{border-radius:12px;padding:18px;text-align:center;border:2px solid;position:relative;overflow:hidden;transition:transform .25s;}
+.house-card:hover{transform:translateY(-2px);}
+.house-card.grif{background:linear-gradient(135deg,rgba(127,29,29,.5),rgba(110,20,20,.7));border-color:rgba(251,191,36,.5);}
+.house-card.slyth{background:linear-gradient(135deg,rgba(20,83,45,.5),rgba(15,60,35,.7));border-color:rgba(163,230,53,.4);}
+.house-card.raven{background:linear-gradient(135deg,rgba(30,58,95,.5),rgba(25,45,100,.7));border-color:rgba(147,197,253,.4);}
+.house-card.huffl{background:linear-gradient(135deg,rgba(120,53,15,.5),rgba(100,40,10,.7));border-color:rgba(253,230,138,.4);}
+.house-emoji{font-size:28px;margin-bottom:6px;}
+.house-name{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--text-bright);margin-bottom:4px;text-transform:uppercase;}
+.house-count{font-family:'Cinzel Decorative',serif;font-size:20px;font-weight:700;}
+.house-card.grif .house-count{color:#fbbf24;}
+.house-card.slyth .house-count{color:#a3e635;}
+.house-card.raven .house-count{color:#93c5fd;}
+.house-card.huffl .house-count{color:#fde68a;}
+.house-sub{font-size:9px;font-family:'Cinzel',serif;letter-spacing:.1em;color:var(--text-dim);text-transform:uppercase;}
+
+/* USER TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:2px solid var(--border-gold);}
+th{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;color:var(--gold-b);text-transform:uppercase;padding:12px 14px;text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid rgba(107,53,196,.15);transition:background .2s;}
+tbody tr:hover{background:rgba(74,32,128,.15);}
+td{padding:12px 14px;font-size:13px;vertical-align:middle;}
+.td-id{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-b);letter-spacing:.08em;}
+.td-name{font-weight:600;color:var(--text-bright);}
+.td-casa{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;}
+.td-balance{font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold-shine);filter:drop-shadow(0 0 4px rgba(255,215,0,.3));}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;}
+.badge-grif{background:rgba(127,29,29,.4);color:#fbbf24;border:1px solid rgba(251,191,36,.3);}
+.badge-slyth{background:rgba(20,83,45,.4);color:#a3e635;border:1px solid rgba(163,230,53,.3);}
+.badge-raven{background:rgba(30,58,95,.4);color:#93c5fd;border:1px solid rgba(147,197,253,.3);}
+.badge-huffl{background:rgba(120,53,15,.4);color:#fde68a;border:1px solid rgba(253,230,138,.3);}
+.search-bar{display:flex;gap:10px;margin-bottom:18px;}
+.search-input{flex:1;background:rgba(5,3,8,.8);border:1px solid var(--border-v);border-radius:10px;color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;font-size:14px;padding:11px 16px;outline:none;transition:all .3s;}
+.search-input:focus{border-color:var(--violet-b);box-shadow:0 0 0 2px rgba(139,92,246,.2);}
+.search-input::placeholder{color:var(--text-dim);font-style:italic;}
+
+/* MOVEMENTS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+.field-group{margin-bottom:18px;}
+.field-label{display:block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;color:var(--gold-b);text-transform:uppercase;margin-bottom:7px;opacity:.85;}
+.magic-select{width:100%;background:rgba(5,3,8,.85);border:1px solid var(--border-v);border-radius:10px;color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;font-size:15px;padding:12px 14px;outline:none;transition:all .3s;appearance:none;-webkit-appearance:none;}
+.magic-select:focus{border-color:var(--violet-b);box-shadow:0 0 0 2px rgba(139,92,246,.2);}
+.magic-select option{background:var(--purple-abyss);}
+.select-wrap{position:relative;}
+.select-wrap::after{content:'⌄';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold-b);pointer-events:none;font-size:18px;}
+.balance-preview{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;background:linear-gradient(135deg,rgba(10,6,18,.9),rgba(30,15,53,.7));border:1px solid var(--border-gold);border-radius:12px;padding:16px 20px;margin:16px 0;}
+.bal-item{text-align:center;}
+.bal-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase;display:block;margin-bottom:4px;}
+.bal-val{font-family:'Cinzel Decorative',serif;font-size:clamp(13px,2.5vw,17px);font-weight:700;color:var(--gold-shine);}
+.bal-val.neg{color:#f87171;}
+.bal-val.pos{color:var(--teal-glow);}
+.bal-op{font-size:20px;text-align:center;color:var(--gold-b);opacity:.7;}
+.bal-op.minus{color:#f87171;}
+
+/* BUTTONS */
+.btn{padding:12px 20px;border:none;border-radius:10px;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:all .25s;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .15s;}
+.btn:active::after{background:rgba(255,255,255,.08);}
+.btn-primary{background:linear-gradient(135deg,var(--purple-rich),var(--violet));color:var(--gold-pale);border:1px solid rgba(240,172,26,.3);box-shadow:0 4px 16px rgba(74,32,128,.4),inset 0 1px 0 rgba(255,255,255,.08);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(74,32,128,.6);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-b));color:var(--void);font-weight:900;border:1px solid rgba(255,215,0,.4);box-shadow:0 4px 16px rgba(201,134,10,.3),inset 0 1px 0 rgba(255,255,255,.2);}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,134,10,.5);}
+.btn-green{background:linear-gradient(135deg,#053d2b,var(--teal));color:#a7f3d0;border:1px solid rgba(20,184,166,.3);box-shadow:0 4px 16px rgba(15,118,110,.3);}
+.btn-green:hover{transform:translateY(-1px);}
+.btn-red{background:linear-gradient(135deg,var(--crimson),var(--crimson-b));color:#ffe4e1;border:1px solid rgba(252,165,165,.3);box-shadow:0 4px 16px rgba(127,29,29,.4);}
+.btn-red:hover{transform:translateY(-1px);}
+.btn-full{width:100%;padding:16px;font-size:13px;letter-spacing:.12em;border-radius:12px;margin-top:8px;}
+.btn-sm{padding:8px 14px;font-size:9px;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+
+/* TYPE BAR */
+.type-bar{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--border-v);margin-bottom:20px;}
+.type-btn{flex:1;padding:13px;background:rgba(10,6,18,.8);border:none;color:var(--text-dim);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;cursor:pointer;transition:all .3s;text-transform:uppercase;border-right:1px solid var(--border-v);}
+.type-btn:last-child{border-right:none;}
+.type-btn.t-dep{background:linear-gradient(135deg,#053d2b,var(--teal));color:#a7f3d0;font-weight:700;}
+.type-btn.t-pur{background:linear-gradient(135deg,#5a0a0a,#991b1b);color:#fca5a5;font-weight:700;}
+.type-btn.t-reg{background:linear-gradient(135deg,#1a0a50,#4a20a0);color:var(--violet-glow);font-weight:700;}
+.type-btn.t-tra{background:linear-gradient(135deg,#0a1a50,#1040a0);color:#93c5fd;font-weight:700;}
+
+/* HISTORY */
+.hist-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid rgba(107,53,196,.12);transition:background .2s;}
+.hist-item:hover{background:rgba(74,32,128,.1);}
+.hist-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.hist-dot.dep{background:var(--teal-glow);box-shadow:0 0 8px rgba(20,184,166,.5);}
+.hist-dot.pur{background:#f87171;box-shadow:0 0 8px rgba(248,113,113,.5);}
+.hist-dot.reg{background:var(--violet-glow);box-shadow:0 0 8px rgba(167,139,250,.5);}
+.hist-dot.tra{background:#93c5fd;box-shadow:0 0 8px rgba(147,197,253,.5);}
+.hist-info{flex:1;min-width:0;}
+.hist-name{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--text-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hist-meta{font-size:10px;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:.06em;margin-top:2px;}
+.hist-amount{font-family:'Cinzel Decorative',serif;font-size:14px;text-align:right;flex-shrink:0;}
+.hist-amount.dep{color:var(--teal-glow);}
+.hist-amount.pur{color:#f87171;}
+.hist-amount.reg{color:var(--violet-glow);}
+.hist-amount.tra{color:#93c5fd;}
+.hist-type-badge{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.08em;text-align:right;text-transform:uppercase;color:var(--text-dim);}
+
+/* RANKING */
+.rank-item{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(107,53,196,.1);transition:background .2s;}
+.rank-item:hover{background:rgba(74,32,128,.1);}
+.rank-pos{font-family:'Cinzel Decorative',serif;font-size:18px;font-weight:700;width:36px;text-align:center;flex-shrink:0;}
+.rank-pos.p1{color:var(--gold-shine);filter:drop-shadow(0 0 8px rgba(255,215,0,.5));}
+.rank-pos.p2{color:#c0c0c0;filter:drop-shadow(0 0 6px rgba(192,192,192,.4));}
+.rank-pos.p3{color:#cd7f32;filter:drop-shadow(0 0 6px rgba(205,127,50,.4));}
+.rank-pos.pn{color:var(--text-dim);font-size:13px;}
+.rank-info{flex:1;}
+.rank-name{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--text-bright);}
+.rank-balance{font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--gold-shine);filter:drop-shadow(0 0 4px rgba(255,215,0,.3));}
+
+/* ═══════════════════════════════════════════════════════
+   CALCULATOR SECTION
+═══════════════════════════════════════════════════════ */
+.calc-tabs{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--border-v);margin-bottom:20px;}
+.calc-tab-btn{flex:1;padding:13px;background:rgba(10,6,18,.8);border:none;color:var(--text-dim);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;cursor:pointer;transition:all .3s;text-transform:uppercase;border-right:1px solid var(--border-v);}
+.calc-tab-btn:last-child{border-right:none;}
+.calc-tab-btn.active{background:linear-gradient(135deg,var(--purple-rich),var(--violet));color:var(--gold-pale);}
+.calc-tab-content{display:none;}
+.calc-tab-content.active{display:block;animation:fadeIn .35s ease;}
+.magic-textarea{width:100%;min-height:130px;background:rgba(5,3,8,.85);border:1px solid var(--border-v);border-radius:10px;color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;font-size:14px;padding:14px;resize:vertical;outline:none;transition:all .3s;line-height:1.6;}
+.magic-textarea:focus{border-color:var(--violet-b);box-shadow:0 0 0 2px rgba(139,92,246,.2);}
+.magic-textarea::placeholder{color:var(--text-dim);font-style:italic;}
+.calc-result{background:linear-gradient(135deg,rgba(74,32,128,.3),rgba(10,6,18,.8));border:1px solid var(--border-gold);border-radius:10px;padding:16px 18px;margin:16px 0;display:none;animation:fadeIn .5s ease;}
+.calc-result.show{display:block;}
+.result-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;}
+.result-value{font-family:'Cinzel Decorative',serif;font-size:clamp(22px,5vw,30px);font-weight:700;background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine),var(--gold-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px rgba(201,134,10,.4));}
+.result-count{font-size:11px;color:var(--violet-glow);margin-top:4px;font-style:italic;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{background:rgba(107,53,196,.3);border:1px solid rgba(107,53,196,.4);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--violet-glow);font-family:'Cinzel',serif;}
+
+/* RECEIPT FORMS */
+.saldo-display{background:linear-gradient(135deg,rgba(10,6,18,.9),rgba(30,15,53,.7));border:1px solid var(--border-gold);border-radius:12px;padding:16px;margin:16px 0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;}
+.saldo-item{text-align:center;}
+.saldo-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase;display:block;margin-bottom:4px;}
+.saldo-value{font-family:'Cinzel Decorative',serif;font-size:clamp(13px,2.5vw,18px);font-weight:700;color:var(--gold-shine);}
+.saldo-op{font-size:20px;text-align:center;color:var(--gold-b);opacity:.7;}
+.saldo-op.minus{color:#f87171;}
+.saldo-final{font-size:clamp(15px,3vw,22px)!important;}
+.purchase-only{display:none;}
+.purchase-only.show{display:block;animation:fadeIn .3s ease;}
+.magic-input-ro{background:rgba(74,32,128,.2)!important;color:var(--gold-pale)!important;border-color:rgba(201,134,10,.3)!important;font-family:'Cinzel',serif!important;font-size:13px!important;}
+.receipt-preview-img{width:100%;border-radius:12px;margin-top:14px;display:none;border:1px solid var(--border-gold);box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:480px){.dual-grid{grid-template-columns:1fr;}}
+.receipt-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.16em;text-align:center;margin-bottom:6px;text-transform:uppercase;}
+.receipt-label.store{color:#fca5a5;}
+.receipt-label.account{color:var(--gold-b);}
+
+/* ═══════════════════════════════════════════════════════
+   UTILS & ANIMATIONS
+═══════════════════════════════════════════════════════ */
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 20px rgba(139,92,246,.15);}50%{box-shadow:0 0 40px rgba(139,92,246,.3),0 0 60px rgba(201,134,10,.08);}}
+.card{animation:glowPulse 6s ease-in-out infinite;}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rippleAnim .6s linear;background-color:rgba(255,255,255,.12);pointer-events:none;}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0;}}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-gold),transparent);margin:20px 0;border:none;}
+.text-gold{color:var(--gold-shine);}
+.text-dim{color:var(--text-dim);}
+.mb0{margin-bottom:0!important;}
+.mt16{margin-top:16px;}
+.mt8{margin-top:8px;}
+
+/* ═══════════════════════════════════════════════════════
+   ADD USER MODAL
+═══════════════════════════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:linear-gradient(145deg,rgba(30,15,53,.98),rgba(10,6,18,.99));border:1px solid var(--border-gold);border-radius:20px;padding:36px 32px;width:100%;max-width:460px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.8);animation:fadeIn .3s ease;}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-b),var(--violet-b),var(--gold-b),transparent);border-radius:20px 20px 0 0;}
+.modal-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--gold-b);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;}
+.modal-close{position:absolute;right:20px;top:20px;background:none;border:none;color:var(--text-dim);font-size:22px;cursor:pointer;transition:color .2s;}
+.modal-close:hover{color:var(--text-bright);}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+.menu-toggle{display:none;position:fixed;bottom:20px;right:20px;z-index:200;background:linear-gradient(135deg,var(--purple-rich),var(--violet));border:1px solid rgba(240,172,26,.3);border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(74,32,128,.5);align-items:center;justify-content:center;}
+@media(max-width:768px){
+  :root{--sidebar-w:240px;}
+  .main{margin-left:0;padding:20px 16px;max-width:100%;}
+  .sidebar{transform:translateX(-100%);transition:transform .3s ease;}
+  .sidebar.open{transform:translateX(0);}
+  .menu-toggle{display:flex;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .balance-preview{grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr;}
+  .houses-grid{grid-template-columns:1fr 1fr;}
+  .balance-preview{font-size:12px;}
+}
+canvas#receipt-canvas,canvas#store-receipt-canvas,canvas#account-receipt-canvas{display:none;}
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<canvas id="particle-canvas"></canvas>
+<div id="notif">✨ Acción completada</div>
+
+<!-- ═══════════════════════════════════════════════
+     LOGIN
+═══════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-crest">🏛️</div>
+    <div class="login-title">Banco Arcano Aurora</div>
+    <div class="login-sub">Sistema Económico Oficial · Colegio Mágico Aurora</div>
+    <div class="login-divider"><span></span><i>⚜</i><span></span></div>
+    <label class="field-lbl">🔑 ID de Acceso</label>
+    <input type="text" id="login-user" class="magic-input" placeholder="Ej: julian, anna, may..." autocomplete="off">
+    <label class="field-lbl">🔐 Contraseña Secreta</label>
+    <input type="password" id="login-pass" class="magic-input" placeholder="Contraseña..." autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn-login" onclick="doLogin()">✦ Acceder al Banco ✦</button>
+    <div id="login-error" class="login-error">⚠️ Credenciales incorrectas — Acceso denegado</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-crest">🏛️</div>
+      <div class="sidebar-title">Banco Arcano<br>Aurora</div>
+      <div class="sidebar-sub">Sistema Oficial</div>
+    </div>
+    <!-- Usuario logueado -->
+    <div id="sidebar-user-box" style="margin:0 12px 4px;padding:10px 14px;background:rgba(74,32,128,.25);border-radius:10px;border:1px solid rgba(240,172,26,.2);">
+      <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase;margin-bottom:3px">Sesión activa</div>
+      <div id="sidebar-user-name" style="font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:var(--gold-pale);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</div>
+      <div id="sidebar-user-role" style="font-family:'Cinzel',serif;font-size:8px;color:var(--violet-glow);letter-spacing:.1em;margin-top:2px">—</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" onclick="showSection('calculadora',this)">
+        <span class="nav-icon">⚗️</span>Calculadora
+      </div>
+      <div class="nav-item" onclick="showSection('usuarios',this)">
+        <span class="nav-icon">👥</span>Usuarios
+      </div>
+      <div class="nav-item" onclick="showSection('movimientos',this)">
+        <span class="nav-icon">💰</span>Movimientos
+      </div>
+      <div class="nav-item" onclick="showSection('historial',this)">
+        <span class="nav-icon">📜</span>Historial
+      </div>
+      <div class="nav-item" onclick="showSection('dashboard',this)">
+        <span class="nav-icon">📊</span>Panel General
+      </div>
+      <div class="nav-item" onclick="showSection('ranking',this)">
+        <span class="nav-icon">🏆</span>Ranking
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">🚪 Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <section id="sec-dashboard" class="section">
+      <div class="page-header">
+        <h1>📊 Panel General</h1>
+        <p>Resumen del Gran Banco Arcano · Aurora</p>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="houses-grid" id="houses-grid"></div>
+      <div class="card">
+        <div class="card-title"><span class="card-icon">🏆</span>Top 5 Estudiantes por Saldo</div>
+        <div id="top5-list"></div>
+      </div>
+    </section>
+
+    <!-- ── USUARIOS ── -->
+    <section id="sec-usuarios" class="section">
+      <div class="page-header">
+        <h1>👥 Usuarios</h1>
+        <p>Registro de Estudiantes del Banco Arcano</p>
+      </div>
+      <div class="card">
+        <div class="search-bar">
+          <input type="text" id="search-user" class="search-input" placeholder="🔍 Buscar estudiante..." oninput="renderUserTable()">
+          <button class="btn btn-primary btn-sm" onclick="openAddUser()">✦ Agregar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID Arcano</th><th>Nombre</th><th>Casa</th><th>Saldo (Galeones)</th><th>Acciones</th></tr></thead>
+            <tbody id="user-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MOVIMIENTOS ── -->
+    <section id="sec-movimientos" class="section">
+      <div class="page-header">
+        <h1>💰 Movimientos</h1>
+        <p>Registrar transacciones bancarias · Actualización automática</p>
+      </div>
+
+      <!-- TIPO DE OPERACIÓN -->
+      <div class="card">
+        <div class="card-title"><span class="card-icon">⚖️</span>Tipo de Operación</div>
+        <div class="type-bar">
+          <button class="type-btn t-dep" id="ttype-dep" onclick="setMovType('dep')" title="Suma al saldo del estudiante">🏦 Depósito</button>
+          <button class="type-btn" id="ttype-pur" onclick="setMovType('pur')" title="Resta del saldo del estudiante">🛍️ Compra</button>
+          <button class="type-btn" id="ttype-reg" onclick="setMovType('reg')" title="Suma al saldo como regalo">🎁 Regalo</button>
+          <button class="type-btn" id="ttype-tra" onclick="setMovType('tra')" title="Mueve saldo de un estudiante a otro">🔄 Transf.</button>
+        </div>
+        <!-- Descripción dinámica del tipo -->
+        <div id="mov-type-desc" style="margin-bottom:18px;padding:10px 14px;background:rgba(74,32,128,.15);border-radius:10px;border-left:3px solid var(--gold-b);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.08em;color:var(--violet-glow);">
+          🏦 <strong>Depósito:</strong> Suma Galeones al saldo del estudiante seleccionado.
+        </div>
+
+        <!-- ESTUDIANTE ORIGEN -->
+        <div class="field-group">
+          <label class="field-label">👤 Estudiante <span id="mov-user-lbl-suffix">(receptor)</span></label>
+          <div class="select-wrap">
+            <select id="mov-user" class="magic-select" onchange="updateMovBalance()">
+              <option value="">— Selecciona un estudiante —</option>
+            </select>
+          </div>
+          <!-- Info de saldo del estudiante seleccionado -->
+          <div id="mov-user-info" style="display:none;margin-top:8px;padding:8px 12px;background:rgba(5,3,8,.6);border-radius:8px;border:1px solid var(--border-v);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase">Saldo actual:</span>
+            <span id="mov-user-current-bal" style="font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--gold-shine);">0 Gls</span>
+            <span id="mov-user-casa-badge"></span>
+          </div>
+        </div>
+
+        <!-- DESTINO (solo transferencias) -->
+        <div id="mov-dest-group" class="field-group" style="display:none">
+          <label class="field-label">📨 Estudiante Destino</label>
+          <div class="select-wrap">
+            <select id="mov-dest" class="magic-select" onchange="updateMovBalance()">
+              <option value="">— Selecciona destino —</option>
+            </select>
+          </div>
+          <div id="mov-dest-info" style="display:none;margin-top:8px;padding:8px 12px;background:rgba(5,3,8,.6);border-radius:8px;border:1px solid var(--border-v);">
+            <span style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;color:var(--text-dim);text-transform:uppercase">Saldo destino:</span>
+            <span id="mov-dest-current-bal" style="font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--teal-glow);margin-left:8px;">0 Gls</span>
+          </div>
+        </div>
+
+        <!-- CANTIDAD Y DETALLE -->
+        <div class="form-grid">
+          <div class="field-group mb0">
+            <label class="field-label" id="mov-amt-label">💵 Cantidad (Galeones)</label>
+            <input type="number" id="mov-amount" class="magic-input" placeholder="Ej: 150000" oninput="updateMovBalance()" min="0" style="width:100%">
+          </div>
+          <div class="field-group mb0" id="mov-product-group" style="display:none">
+            <label class="field-label">🛒 Artículo / Descripción</label>
+            <input type="text" id="mov-product" class="magic-input" placeholder="Varita de acebo, Poción..." style="width:100%">
+          </div>
+        </div>
+
+        <!-- NOTA OPCIONAL -->
+        <div class="field-group mt8">
+          <label class="field-label">📝 Nota (opcional)</label>
+          <input type="text" id="mov-nota" class="magic-input" placeholder="Observación adicional..." style="width:100%;margin-bottom:0">
+        </div>
+
+        <!-- PREVIEW DE BALANCE EN TIEMPO REAL -->
+        <div class="balance-preview" id="mov-balance-preview" style="margin-top:18px">
+          <div class="bal-item">
+            <span class="bal-label">Saldo Actual</span>
+            <span class="bal-val" id="mov-prev-bal">0</span>
+          </div>
+          <div class="bal-op" id="mov-op-sym">+</div>
+          <div class="bal-item">
+            <span class="bal-label" id="mov-op-label">Depósito</span>
+            <span class="bal-val pos" id="mov-amt-display">0</span>
+          </div>
+          <div class="bal-op">=</div>
+          <div class="bal-item">
+            <span class="bal-label">Nuevo Saldo</span>
+            <span class="bal-val" id="mov-new-bal">0</span>
+          </div>
+        </div>
+
+        <!-- ALERTA SALDO INSUFICIENTE -->
+        <div id="mov-alert" style="display:none;margin-top:10px;padding:10px 14px;background:rgba(127,29,29,.3);border:1px solid rgba(248,113,113,.3);border-radius:10px;font-family:'Cinzel',serif;font-size:10px;color:#f87171;letter-spacing:.08em;text-align:center;"></div>
+
+        <!-- BOTÓN CONFIRMAR -->
+        <button class="btn btn-green btn-full" id="btn-apply-mov" onclick="applyMovement()" style="margin-top:8px">✦ Confirmar Operación ✦</button>
+      </div>
+
+      <!-- ÚLTIMOS 5 MOVIMIENTOS -->
+      <div class="card" style="margin-top:20px">
+        <div class="card-title"><span class="card-icon">⚡</span>Últimos Movimientos Registrados</div>
+        <div id="mov-recent-list">
+          <div style="text-align:center;padding:24px;color:var(--text-dim);font-family:Cinzel,serif;font-size:11px;letter-spacing:.08em">Sin movimientos aún</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HISTORIAL ── -->
+    <section id="sec-historial" class="section">
+      <div class="page-header">
+        <h1>📜 Historial</h1>
+        <p>Registro completo · Del más reciente al más antiguo</p>
+      </div>
+
+      <!-- RESUMEN RÁPIDO -->
+      <div id="hist-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px;"></div>
+
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <span><span class="card-icon">📜</span>Todas las Transacciones</span>
+          <button class="btn btn-sm" style="background:rgba(127,29,29,.4);color:#fca5a5;border:1px solid rgba(248,113,113,.3)" onclick="clearHistory()">🗑️ Limpiar todo</button>
+        </div>
+
+        <!-- FILTROS -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          <input type="text" id="hist-search" class="search-input" placeholder="🔍 Buscar por nombre o ID..." oninput="renderHistorial()" style="flex:1;min-width:160px">
+          <div class="select-wrap" style="min-width:140px">
+            <select id="hist-filter-type" class="magic-select" onchange="renderHistorial()" style="padding:10px 32px 10px 12px;font-size:12px">
+              <option value="">Todos los tipos</option>
+              <option value="Depósito">🏦 Depósito</option>
+              <option value="Compra">🛍️ Compra</option>
+              <option value="Regalo">🎁 Regalo</option>
+              <option value="Transferencia">🔄 Transferencia</option>
+              <option value="Recepción">📥 Recepción</option>
+              <option value="Ajuste">⚙️ Ajuste</option>
+              <option value="Registro">✨ Registro</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hist-container"></div>
+        <div id="hist-pagination" style="display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap;"></div>
+      </div>
+    </section>
+
+    <!-- ── CALCULADORA ── -->
+    <section id="sec-calculadora" class="section active">
+      <div class="page-header">
+        <h1>⚗️ Calculadora Arcana</h1>
+        <p>Herramienta de Depósitos y Comprobantes</p>
+      </div>
+      <div class="calc-tabs">
+        <button class="calc-tab-btn active" onclick="switchCalcTab('calc',this)">⚗️ Calculadora</button>
+        <button class="calc-tab-btn" onclick="switchCalcTab('recibo',this)">📜 Generar Recibo</button>
+      </div>
+
+      <!-- TAB: CALCULADORA -->
+      <div id="calc-tab-calc" class="calc-tab-content active">
+        <div class="card">
+          <div class="card-title"><span class="card-icon">⚗️</span>Calculadora de Depósitos</div>
+          <div class="field-group">
+            <label class="field-label">📋 Pega aquí los mensajes de WhatsApp</label>
+            <textarea id="calc-input" class="magic-textarea" placeholder="Ejemplo:&#10;+150.000Gls&#10;+15,000 Gls&#10;+200.000&#10;+5.000Gls🔥&#10;+50,000 Galeones&#10;+120000"></textarea>
+          </div>
+          <div id="calc-result" class="calc-result">
+            <div class="result-label">Total detectado en Galeones</div>
+            <div class="result-value" id="calc-total">0 Galeones</div>
+            <div class="result-count" id="calc-count"></div>
+            <div class="chips" id="calc-chips"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calcDeposits()">🔮 Calcular</button>
+            <button class="btn" style="background:rgba(30,15,53,.6);color:var(--text-dim);border:1px solid var(--border-v)" onclick="clearCalc()">🗑️ Limpiar</button>
+            <button class="btn btn-green" onclick="sendToRecibo()">📨 Enviar al Recibo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: RECIBO -->
+      <div id="calc-tab-recibo" class="calc-tab-content">
+        <div class="card">
+          <div class="card-title"><span class="card-icon">📜</span>Datos del Estudiante</div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">🌟 Nombre Mágico</label>
+              <input type="text" id="r-name" class="magic-input" placeholder="Seraphina Valdecourt" style="width:100%">
+            </div>
+            <div class="field-group">
+              <label class="field-label">🏰 Casa Mágica</label>
+              <div class="select-wrap">
+                <select id="r-house" class="magic-select">
+                  <option value="Gryffindor">🦁 Gryffindor</option>
+                  <option value="Slytherin">🐍 Slytherin</option>
+                  <option value="Ravenclaw">🦅 Ravenclaw</option>
+                  <option value="Hufflepuff">🦡 Hufflepuff</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">🔑 ID Arcano</label>
+              <div style="display:flex;align-items:center;gap:0;border:1px solid var(--border-v);border-radius:10px;overflow:hidden;background:rgba(5,3,8,.85)">
+                <span style="padding:12px 10px 12px 14px;color:var(--gold-b);font-family:'Cinzel',serif;font-size:15px;font-weight:700;white-space:nowrap;border-right:1px solid var(--border-v);background:rgba(74,32,128,.2);user-select:none">AUR-</span>
+                <input type="number" id="r-id-num" min="0" max="999" style="flex:1;background:transparent;border:none;color:var(--text-bright);font-family:'IM Fell English',Georgia,serif;font-size:15px;padding:12px 14px;outline:none" placeholder="011">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">🧙 Asesor Bancario</label>
+              <input type="text" id="r-advisor" class="magic-input" placeholder="Profesor Severus" style="width:100%">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">🔐 Clave Secreta (opcional)</label>
+            <input type="text" id="r-key" class="magic-input" placeholder="Sigilo arcano..." style="width:100%">
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-title"><span class="card-icon">⚖️</span>Tipo de Transacción</div>
+          <div class="type-bar">
+            <button class="type-btn t-dep" id="r-type-dep" onclick="setRType('deposit')">🏦 Depósito</button>
+            <button class="type-btn" id="r-type-pur" onclick="setRType('purchase')">🛍️ Compra</button>
+          </div>
+          <div class="purchase-only" id="r-product-wrap">
+            <div class="field-group">
+              <label class="field-label">🛒 Producto / Artículo</label>
+              <input type="text" id="r-product" class="magic-input" placeholder="Varita de acebo, Poción..." style="width:100%">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">🏦 Saldo Anterior (Galeones)</label>
+            <input type="number" id="r-prev" class="magic-input" placeholder="0" oninput="updateRBalance()" style="width:100%">
+          </div>
+          <div class="saldo-display">
+            <div class="saldo-item">
+              <span class="saldo-label">Saldo Anterior</span>
+              <span class="saldo-value" id="r-disp-prev">0</span>
+            </div>
+            <div class="saldo-op" id="r-saldo-op">+</div>
+            <div class="saldo-item">
+              <span class="saldo-label" id="r-saldo-lbl">Depositado</span>
+              <span class="saldo-value" id="r-disp-dep">0</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" id="r-dep-label">✨ Total Depositado (auto)</label>
+            <input type="text" id="r-deposited" class="magic-input magic-input-ro" readonly placeholder="Calculado automáticamente" style="width:100%">
+          </div>
+          <div class="field-group">
+            <label class="field-label">🏆 Saldo Final en Bóveda</label>
+            <input type="text" id="r-final" class="magic-input magic-input-ro" readonly placeholder="Se calculará automáticamente" style="width:100%">
+          </div>
+          <button class="btn btn-gold btn-full" id="r-btn-gen" onclick="generateReceipt()">✨ Generar Informe Arcano ✨</button>
+        </div>
+
+        <!-- RECEIPT PREVIEWS -->
+        <div id="r-panel-deposit" style="display:none" class="mt16">
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🏆</span>Informe Generado</div>
+            <img id="receipt-preview" class="receipt-preview-img" alt="Recibo Arcano">
+            <button class="btn btn-gold btn-full mt8" onclick="downloadReceipt('deposit')">⬇️ Descargar Recibo PNG</button>
+          </div>
+        </div>
+        <div id="r-panel-purchase" style="display:none" class="mt16">
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🛍️</span>Comprobantes Generados</div>
+            <div class="dual-grid">
+              <div>
+                <div class="receipt-label store">🏪 Recibo de Tienda</div>
+                <img id="store-receipt-preview" class="receipt-preview-img" alt="Recibo Tienda">
+              </div>
+              <div>
+                <div class="receipt-label account">🏦 Recibo de Cuenta</div>
+                <img id="account-receipt-preview" class="receipt-preview-img" alt="Recibo Cuenta">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-red btn-full" onclick="downloadReceipt('store')">⬇️ Recibo Tienda</button>
+              <button class="btn btn-gold btn-full" onclick="downloadReceipt('account')">⬇️ Recibo Cuenta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RANKING ── -->
+    <section id="sec-ranking" class="section">
+      <div class="page-header">
+        <h1>🏆 Ranking</h1>
+        <p>Clasificación de estudiantes por saldo</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="card-icon">🏆</span>Tabla de Honor — Top Estudiantes</div>
+        <div id="ranking-list"></div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer style="margin-top:40px;padding:24px 0 12px;border-top:1px solid rgba(107,53,196,.18);text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
+        <div style="height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--border-gold))"></div>
+        <span style="color:var(--gold-b);font-size:13px;opacity:.7">⚜</span>
+        <div style="height:1px;width:60px;background:linear-gradient(90deg,var(--border-gold),transparent)"></div>
+      </div>
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;line-height:2">
+        Sistema Económico Oficial · Colegio Mágico Aurora
+      </div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:10px;letter-spacing:.12em;margin-top:4px;">
+        <span style="background:linear-gradient(135deg,var(--gold-pale),var(--gold-shine));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 6px rgba(201,134,10,.3))">
+          © Juliáncito Riddle
+        </span>
+      </div>
+    </footer>
+
+  </main><!-- /main -->
+</div><!-- /app -->
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-add')">✕</button>
+    <div class="modal-title">✦ Registrar Nuevo Estudiante</div>
+    <div class="field-group">
+      <label class="field-label">👤 Nombre Completo</label>
+      <input type="text" id="new-name" class="magic-input" placeholder="Nombre del estudiante" style="width:100%">
+    </div>
+    <div class="form-grid">
+      <div class="field-group">
+        <label class="field-label">🏰 Casa</label>
+        <div class="select-wrap">
+          <select id="new-house" class="magic-select">
+            <option value="🦁 Gryffindor">🦁 Gryffindor</option>
+            <option value="🐍 Slytherin">🐍 Slytherin</option>
+            <option value="🦅 Ravenclaw">🦅 Ravenclaw</option>
+            <option value="🦡 Hufflepuff">🦡 Hufflepuff</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">💰 Saldo Inicial</label>
+        <input type="number" id="new-saldo" class="magic-input" placeholder="0" min="0" style="width:100%">
+      </div>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="addUser()">✦ Registrar Estudiante ✦</button>
+  </div>
+</div>
+
+<!-- EDIT USER MODAL -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-edit')">✕</button>
+    <div class="modal-title">✦ Editar Estudiante</div>
+    <input type="hidden" id="edit-id">
+    <div class="field-group">
+      <label class="field-label">👤 Nombre Completo</label>
+      <input type="text" id="edit-name" class="magic-input" style="width:100%">
+    </div>
+    <div class="form-grid">
+      <div class="field-group">
+        <label class="field-label">🏰 Casa</label>
+        <div class="select-wrap">
+          <select id="edit-house" class="magic-select">
+            <option value="🦁 Gryffindor">🦁 Gryffindor</option>
+            <option value="🐍 Slytherin">🐍 Slytherin</option>
+            <option value="🦅 Ravenclaw">🦅 Ravenclaw</option>
+            <option value="🦡 Hufflepuff">🦡 Hufflepuff</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">💰 Saldo Actual</label>
+        <input type="number" id="edit-saldo" class="magic-input" min="0" style="width:100%">
+      </div>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="saveEdit()">✦ Guardar Cambios ✦</button>
+  </div>
+</div>
+
+<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- HIDDEN CANVASES -->
+<canvas id="receipt-canvas"></canvas>
+<canvas id="store-receipt-canvas"></canvas>
+<canvas id="account-receipt-canvas"></canvas>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════ -->
+<script>
+/* ─── PARTICLES ─── */
+const pCanvas = document.getElementById('particle-canvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+function resizePC(){pCanvas.width=window.innerWidth;pCanvas.height=window.innerHeight;}
+function Particle(){
+  this.x=Math.random()*pCanvas.width; this.y=Math.random()*pCanvas.height;
+  this.size=Math.random()*2+.5; this.speedX=(Math.random()-.5)*.3; this.speedY=-Math.random()*.4-.1;
+  this.opacity=Math.random()*.6+.1;
+  this.color=Math.random()>.5
+    ?`rgba(${Math.round(139+Math.random()*60)},${Math.round(92+Math.random()*30)},246,${this.opacity})`
+    :`rgba(240,${Math.round(172+Math.random()*30)},26,${this.opacity})`;
+  this.life=0; this.maxLife=Math.random()*200+100;
+}
+Particle.prototype.update=function(){
+  this.x+=this.speedX; this.y+=this.speedY; this.life++;
+  if(this.life>this.maxLife){this.x=Math.random()*pCanvas.width; this.y=pCanvas.height+10; this.life=0; this.opacity=Math.random()*.5+.1;}
+};
+Particle.prototype.draw=function(){
+  pCtx.save(); pCtx.globalAlpha=this.opacity*(1-this.life/this.maxLife);
+  pCtx.fillStyle=this.color; pCtx.beginPath(); pCtx.arc(this.x,this.y,this.size,0,Math.PI*2); pCtx.fill(); pCtx.restore();
+};
+function initP(){particles=[];for(let i=0;i<80;i++){const p=new Particle();p.life=Math.random()*p.maxLife;particles.push(p);}}
+function animP(){pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);particles.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animP);}
+resizePC(); initP(); animP();
+window.addEventListener('resize',()=>{resizePC();initP();});
+
+/* ─── AUDIO ─── */
+function playSound(freq=440,type='sine',dur=.15){
+  try{const ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator();const g=ac.createGain();
+  o.connect(g);g.connect(ac.destination);o.type=type;o.frequency.setValueAtTime(freq,ac.currentTime);
+  o.frequency.exponentialRampToValueAtTime(freq*1.5,ac.currentTime+dur);g.gain.setValueAtTime(.04,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur+.05);o.start(ac.currentTime);o.stop(ac.currentTime+dur+.1);}catch(e){}
+}
+
+/* ─── RIPPLE ─── */
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('.btn,.btn-login,.btn-logout,.nav-item,.type-btn,.calc-tab-btn');
+  if(!btn)return;
+  const r=document.createElement('span');r.className='ripple';
+  const size=Math.max(btn.offsetWidth,btn.offsetHeight);const rect=btn.getBoundingClientRect();
+  r.style.width=r.style.height=size+'px';r.style.left=(e.clientX-rect.left-size/2)+'px';r.style.top=(e.clientY-rect.top-size/2)+'px';
+  btn.appendChild(r);setTimeout(()=>r.remove(),700);
+  playSound(520+Math.random()*200,'sine',.12);
+});
+
+/* ─── NOTIFICATIONS ─── */
+function showNotif(msg,color='var(--gold-pale)'){
+  const n=document.getElementById('notif');n.textContent=msg;n.style.color=color;
+  n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2800);
+}
+
+/* ─── FORMATTERS ─── */
+function fmt(n){return Number(n).toLocaleString('es-CO');}
+function parseN(s){if(!s)return 0;return parseInt(String(s).replace(/[^0-9]/g,''),10)||0;}
+function getTS(){return new Date().toLocaleString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+
+/* ─────────────────────────────────────────────
+   DATA STORE (localStorage)
+───────────────────────────────────────────── */
+const DEFAULT_USERS = [
+  {id:'AUR-001',nombre:'Julián Riddle O',casa:'🦡 Hufflepuff',saldo:70000000},
+  {id:'AUR-002',nombre:'Sabrina Spellman',casa:'🦡 Hufflepuff',saldo:5425000},
+  {id:'AUR-003',nombre:'Daniela Riddle Lestrange',casa:'🐍 Slytherin',saldo:5385000},
+  {id:'AUR-004',nombre:'Zay Riddle',casa:'🐍 Slytherin',saldo:4910000},
+  {id:'AUR-005',nombre:'Fernanda Dumbledore',casa:'🦁 Gryffindor',saldo:5430000},
+  {id:'AUR-006',nombre:'Scott Lestrange',casa:'🐍 Slytherin',saldo:2608000},
+  {id:'AUR-007',nombre:'Alexa Riddle',casa:'🐍 Slytherin',saldo:5240000},
+  {id:'AUR-008',nombre:'May Riddle',casa:'🐍 Slytherin',saldo:5130000},
+  {id:'AUR-009',nombre:'Morrison Spellman',casa:'🦅 Ravenclaw',saldo:540000},
+  {id:'AUR-010',nombre:'Anelisse Malfoy De Weasly',casa:'🦅 Ravenclaw',saldo:725000},
+  {id:'AUR-011',nombre:'Cris Spellman Scamander',casa:'🦅 Ravenclaw',saldo:1140000},
+  {id:'AUR-012',nombre:'Monica Gryffindor',casa:'🦁 Gryffindor',saldo:0},
+  {id:'AUR-013',nombre:'Zehra Sgony Riddle Kogawa',casa:'🦅 Ravenclaw',saldo:5000000},
+  {id:'AUR-014',nombre:'Daniela Riddle Van Dor',casa:'🐍 Slytherin',saldo:2715000},
+  {id:'AUR-015',nombre:'Lilith Rose Riddle',casa:'🐍 Slytherin',saldo:5380000},
+  {id:'AUR-016',nombre:'Ricardo Riddle',casa:'🐍 Slytherin',saldo:2186000},
+  {id:'AUR-017',nombre:'Anna Spellman Black',casa:'🦅 Ravenclaw',saldo:4443000},
+  {id:'AUR-018',nombre:'En Blanco',casa:'🦁 Gryffindor',saldo:0},
+  {id:'AUR-019',nombre:'Anthony Riddle Van Dor',casa:'🐍 Slytherin',saldo:0},
+  {id:'AUR-020',nombre:'Miguel Snape',casa:'🐍 Slytherin',saldo:2349000},
+  {id:'AUR-021',nombre:'Angy Weasly',casa:'🦁 Gryffindor',saldo:252000},
+  {id:'AUR-022',nombre:'Paoo Spellman',casa:'🦅 Ravenclaw',saldo:734000},
+  {id:'AUR-023',nombre:'Daniela Black',casa:'🐍 Slytherin',saldo:155000},
+  {id:'AUR-024',nombre:'Nuria Bellatrix Riddle',casa:'🐍 Slytherin',saldo:1165000},
+  {id:'AUR-025',nombre:'Geral Lovegood Ollivander',casa:'🦡 Hufflepuff',saldo:160000},
+  {id:'AUR-026',nombre:'Rosita Riddle Longbottom',casa:'🐍 Slytherin',saldo:350000},
+  {id:'AUR-027',nombre:'Lu Ollivander',casa:'🐍 Slytherin',saldo:160000},
+  {id:'AUR-028',nombre:'Luis Potter',casa:'🦡 Hufflepuff',saldo:0},
+  {id:'AUR-029',nombre:'Simone Scamander',casa:'🦡 Hufflepuff',saldo:535000},
+  {id:'AUR-030',nombre:'Sky Spellman Riddle',casa:'🦅 Ravenclaw',saldo:900000},
+  {id:'AUR-031',nombre:'Aridanne Spellman Secamander',casa:'🦅 Ravenclaw',saldo:3135000},
+  {id:'AUR-032',nombre:'Luft Spellman Trelargen',casa:'🦡 Hufflepuff',saldo:1785000},
+  {id:'AUR-033',nombre:'Alejandra Gaunt B',casa:'🦡 Hufflepuff',saldo:660000},
+  {id:'AUR-034',nombre:'Sonia L Zabani',casa:'🦅 Ravenclaw',saldo:150000},
+];
+
+/* ─── USUARIOS DE ACCESO AL SISTEMA ─── */
+const SYSTEM_USERS = [
+  {loginId:'anna',    nombre:'Anna Spellman Black',       pass:'ASpellman#1', role:'Asesora'},
+  {loginId:'daniela', nombre:'Daniela Riddle Van Dor',    pass:'DRiddle#2',   role:'Asesora'},
+  {loginId:'lilith',  nombre:'Lilith Riddle Rosier',       pass:'LRosier#3',   role:'Asesora'},
+  {loginId:'zaira',   nombre:'Zaira Riddle',               pass:'ZRiddle#4',   role:'Asesora'},
+  {loginId:'may',     nombre:'May Riddle',                 pass:'MRiddle#5',   role:'Asesora'},
+  {loginId:'sabrina', nombre:'Sabrina Spellman',           pass:'SSpellman#6', role:'Asesora'},
+  {loginId:'julian',  nombre:'Julián Riddle',              pass:'Aurora2026',  role:'Administrador'},
+];
+
+function loadData(key,def){try{const d=localStorage.getItem(key);return d?JSON.parse(d):def;}catch(e){return def;}}
+function saveData(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+
+let USERS = loadData('aurora_users', DEFAULT_USERS);
+let HISTORY = loadData('aurora_history', []);
+let CURRENT_USER = loadData('aurora_session', null); // {loginId, nombre, role}
+
+function saveAll(){saveData('aurora_users',USERS);saveData('aurora_history',HISTORY);}
+function saveSession(){saveData('aurora_session',CURRENT_USER);}
+
+function getUser(id){return USERS.find(u=>u.id===id);}
+function getUserByIdx(idx){return USERS[idx];}
+
+function nextId(){
+  const nums = USERS.map(u=>parseInt(u.id.replace('AUR-',''))||0);
+  const max = nums.length?Math.max(...nums):0;
+  return 'AUR-'+String(max+1).padStart(3,'0');
+}
+
+/* Nombre corto del usuario logueado para el historial */
+function getOperador(){return CURRENT_USER?CURRENT_USER.nombre:'Sistema';}
+
+function addHistory(userId,userName,type,amount,prevBal,newBal,extra){
+  HISTORY.unshift({
+    id:Date.now(),userId,userName,type,amount,prevBal,newBal,
+    extra,ts:getTS(),
+    operador: getOperador()   // ← quién realizó el movimiento
+  });
+  if(HISTORY.length>500) HISTORY=HISTORY.slice(0,500);
+  saveAll();
+}
+
+/* ─────────────────────────────────────────────
+   LOGIN — MULTI-USUARIO
+───────────────────────────────────────────── */
+function doLogin(){
+  const rawId=document.getElementById('login-user').value.trim().toLowerCase();
+  const p=document.getElementById('login-pass').value;
+  const err=document.getElementById('login-error');
+
+  const sysUser=SYSTEM_USERS.find(u=>u.loginId===rawId && u.pass===p);
+
+  if(sysUser){
+    CURRENT_USER={loginId:sysUser.loginId, nombre:sysUser.nombre, role:sysUser.role};
+    saveSession();
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('app').classList.add('show');
+    updateSidebarUser();
+    playSound(660,'sine',.3);
+    renderDashboard(); renderUserTable(); renderHistorial(); renderRanking();
+    populateSelects(); renderMovRecent();
+    showNotif(`✨ Bienvenida/o, ${sysUser.nombre}`);
+  } else {
+    err.classList.add('show');
+    playSound(220,'sawtooth',.2);
+    setTimeout(()=>err.classList.remove('show'),3000);
+  }
+}
+
+function doLogout(){
+  CURRENT_USER=null;
+  saveData('aurora_session',null);
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  closeSidebar();
+  playSound(300,'sine',.2);
+  showNotif('👋 Sesión cerrada correctamente','var(--violet-glow)');
+}
+
+function updateSidebarUser(){
+  if(!CURRENT_USER)return;
+  const nameEl=document.getElementById('sidebar-user-name');
+  const roleEl=document.getElementById('sidebar-user-role');
+  if(nameEl) nameEl.textContent=CURRENT_USER.nombre;
+  if(roleEl) roleEl.textContent=CURRENT_USER.role==='Administrador'?'⭐ Administrador':'✦ Asesora Bancaria';
+}
+
+/* Auto-restaurar sesión si hay una guardada */
+(function restoreSession(){
+  if(CURRENT_USER){
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('app').classList.add('show');
+    updateSidebarUser();
+    // render all on next tick
+    setTimeout(()=>{
+      renderDashboard();renderUserTable();renderHistorial();renderRanking();
+      populateSelects();renderMovRecent();
+    },50);
+  }
+})();
+
+/* ─────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────── */
+function showSection(id, navEl){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  closeSidebar();
+  if(id==='dashboard') renderDashboard();
+  if(id==='historial'){histPage=0;renderHistorial();}
+  if(id==='ranking') renderRanking();
+  if(id==='movimientos'){populateSelects();renderMovRecent();}
+  if(id==='usuarios') renderUserTable();
+}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');}
+
+/* ─────────────────────────────────────────────
+   DASHBOARD
+───────────────────────────────────────────── */
+function getCasaClass(casa){
+  if(casa.includes('Gryffindor'))return 'grif';
+  if(casa.includes('Slytherin'))return 'slyth';
+  if(casa.includes('Ravenclaw'))return 'raven';
+  return 'huffl';
+}
+
+function renderDashboard(){
+  const totalGold = USERS.reduce((s,u)=>s+u.saldo,0);
+  const activos = USERS.filter(u=>u.saldo>0).length;
+
+  // Stats
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat-card">
+      <div class="stat-value">${fmt(totalGold)}</div>
+      <div class="stat-label">💰 Total Galeones en Circulación</div>
+      <div class="stat-icon">💰</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${USERS.length}</div>
+      <div class="stat-label">👥 Estudiantes Registrados</div>
+      <div class="stat-icon">👥</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${activos}</div>
+      <div class="stat-label">✨ Cuentas con Saldo</div>
+      <div class="stat-icon">✨</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">${HISTORY.length}</div>
+      <div class="stat-label">📜 Transacciones Registradas</div>
+      <div class="stat-icon">📜</div>
+    </div>
+  `;
+
+  // Houses
+  const houses={
+    '🦁 Gryffindor':{cls:'grif',emoji:'🦁',name:'Gryffindor'},
+    '🐍 Slytherin':{cls:'slyth',emoji:'🐍',name:'Slytherin'},
+    '🦅 Ravenclaw':{cls:'raven',emoji:'🦅',name:'Ravenclaw'},
+    '🦡 Hufflepuff':{cls:'huffl',emoji:'🦡',name:'Hufflepuff'},
+  };
+  const hData={};
+  Object.keys(houses).forEach(h=>{
+    const members=USERS.filter(u=>u.casa===h);
+    hData[h]={count:members.length,total:members.reduce((s,u)=>s+u.saldo,0)};
+  });
+  document.getElementById('houses-grid').innerHTML=Object.keys(houses).map(h=>{
+    const hd=houses[h]; const d=hData[h];
+    return `<div class="house-card ${hd.cls}">
+      <div class="house-emoji">${hd.emoji}</div>
+      <div class="house-name">${hd.name}</div>
+      <div class="house-count">${d.count}</div>
+      <div class="house-sub">${fmt(d.total)} Gls</div>
+    </div>`;
+  }).join('');
+
+  // Top 5
+  const top5=[...USERS].sort((a,b)=>b.saldo-a.saldo).slice(0,5);
+  document.getElementById('top5-list').innerHTML=top5.map((u,i)=>`
+    <div class="rank-item">
+      <div class="rank-pos ${i===0?'p1':i===1?'p2':i===2?'p3':'pn'}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+      <div class="rank-info">
+        <div class="rank-name">${u.nombre} <span class="badge badge-${getCasaClass(u.casa)}">${u.casa}</span></div>
+        <div style="font-family:'Cinzel',serif;font-size:9px;color:var(--text-dim);letter-spacing:.06em">${u.id}</div>
+      </div>
+      <div class="rank-balance">${fmt(u.saldo)} Gls</div>
+    </div>
+  `).join('');
+}
+
+/* ─────────────────────────────────────────────
+   USERS TABLE
+───────────────────────────────────────────── */
+function casaBadge(casa){
+  const c=getCasaClass(casa);
+  return `<span class="badge badge-${c}">${casa}</span>`;
+}
+
+function renderUserTable(){
+  const q=(document.getElementById('search-user').value||'').toLowerCase();
+  const list=q?USERS.filter(u=>u.nombre.toLowerCase().includes(q)||u.id.toLowerCase().includes(q)||u.casa.toLowerCase().includes(q)):USERS;
+  const tbody=document.getElementById('user-table-body');
+  tbody.innerHTML=list.map((u,i)=>`
+    <tr>
+      <td class="td-id">${u.id}</td>
+      <td class="td-name">${u.nombre}</td>
+      <td>${casaBadge(u.casa)}</td>
+      <td class="td-balance">${fmt(u.saldo)}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-primary" onclick="openEdit('${u.id}')">✏️</button>
+          <button class="btn btn-sm btn-red" onclick="deleteUser('${u.id}')">🗑️</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddUser(){document.getElementById('new-name').value='';document.getElementById('new-saldo').value='';openModal('modal-add');}
+
+function addUser(){
+  const nombre=document.getElementById('new-name').value.trim();
+  const casa=document.getElementById('new-house').value;
+  const saldo=parseInt(document.getElementById('new-saldo').value)||0;
+  if(!nombre){showNotif('⚠️ Escribe el nombre del estudiante','var(--violet-glow)');return;}
+  const id=nextId();
+  USERS.push({id,nombre,casa,saldo});
+  if(saldo>0) addHistory(id,nombre,'Registro',saldo,0,saldo,'Saldo inicial al registrarse');
+  saveAll();
+  closeModal('modal-add');
+  renderUserTable();renderDashboard();renderRanking();populateSelects();renderMovRecent();
+  showNotif(`✨ ${nombre} registrado como ${id}`);
+}
+
+function openEdit(id){
+  const u=getUser(id);if(!u)return;
+  document.getElementById('edit-id').value=id;
+  document.getElementById('edit-name').value=u.nombre;
+  document.getElementById('edit-house').value=u.casa;
+  document.getElementById('edit-saldo').value=u.saldo;
+  openModal('modal-edit');
+}
+
+function saveEdit(){
+  const id=document.getElementById('edit-id').value;
+  const u=getUser(id);if(!u)return;
+  u.nombre=document.getElementById('edit-name').value.trim()||u.nombre;
+  u.casa=document.getElementById('edit-house').value;
+  const nuevoSaldo=parseInt(document.getElementById('edit-saldo').value)||0;
+  if(nuevoSaldo!==u.saldo){addHistory(id,u.nombre,'Ajuste',Math.abs(nuevoSaldo-u.saldo),u.saldo,nuevoSaldo,`Ajuste manual: ${fmt(u.saldo)} → ${fmt(nuevoSaldo)} Gls`);}
+  u.saldo=nuevoSaldo;
+  saveAll();
+  closeModal('modal-edit');
+  renderUserTable();renderDashboard();renderRanking();populateSelects();renderMovRecent();
+  showNotif(`✅ ${u.nombre} actualizado correctamente`);
+}
+
+function deleteUser(id){
+  const u=getUser(id);if(!u)return;
+  if(!confirm(`¿Eliminar a ${u.nombre} (${id})?\nSaldo actual: ${fmt(u.saldo)} Galeones\n\nEsta acción no se puede deshacer.`))return;
+  USERS=USERS.filter(x=>x.id!==id);
+  saveAll();
+  renderUserTable();renderDashboard();renderRanking();populateSelects();renderMovRecent();
+  showNotif(`🗑️ ${u.nombre} eliminado del registro`,'#f87171');
+}
+
+/* ─────────────────────────────────────────────
+   MOVEMENTS — LÓGICA MEJORADA
+───────────────────────────────────────────── */
+let currentMovType='dep';
+
+const MOV_CONFIG={
+  dep:{label:'Depósito',emoji:'🏦',opSym:'+',opClass:'bal-op',amtClass:'pos',btnClass:'btn btn-green btn-full',desc:'🏦 <strong>Depósito:</strong> Suma Galeones al saldo del estudiante seleccionado.',userLbl:'(receptor)',showDest:false,showProd:false,amtLbl:'💵 Cantidad a Depositar (Galeones)'},
+  pur:{label:'Compra',emoji:'🛍️',opSym:'−',opClass:'bal-op minus',amtClass:'neg',btnClass:'btn btn-red btn-full',desc:'🛍️ <strong>Compra:</strong> Resta Galeones del saldo. El estudiante paga por un artículo.',userLbl:'(comprador)',showDest:false,showProd:true,amtLbl:'💵 Monto de la Compra (Galeones)'},
+  reg:{label:'Regalo',emoji:'🎁',opSym:'+',opClass:'bal-op',amtClass:'pos',btnClass:'btn btn-primary btn-full',desc:'🎁 <strong>Regalo:</strong> Suma Galeones como bonificación o premio especial.',userLbl:'(receptor)',showDest:false,showProd:false,amtLbl:'💵 Cantidad del Regalo (Galeones)'},
+  tra:{label:'Transferencia',emoji:'🔄',opSym:'−',opClass:'bal-op minus',amtClass:'neg',btnClass:'btn btn-full',style:'background:linear-gradient(135deg,#0a1a50,#1040a0);color:#93c5fd;border:1px solid rgba(147,197,253,.3)',desc:'🔄 <strong>Transferencia:</strong> Mueve Galeones del origen al destino automáticamente.',userLbl:'(origen)',showDest:true,showProd:false,amtLbl:'💵 Monto a Transferir (Galeones)'},
+};
+
+function populateSelects(){
+  ['mov-user','mov-dest'].forEach(selId=>{
+    const sel=document.getElementById(selId);
+    const cur=sel.value;
+    sel.innerHTML='<option value="">— Selecciona un estudiante —</option>';
+    USERS.forEach(u=>{
+      const opt=document.createElement('option');
+      opt.value=u.id;
+      opt.textContent=`${u.id} · ${u.nombre} (${fmt(u.saldo)} Gls)`;
+      sel.appendChild(opt);
+    });
+    if(cur) sel.value=cur;
+  });
+  updateMovBalance();
+}
+
+function setMovType(t){
+  currentMovType=t;
+  const cfg=MOV_CONFIG[t];
+  // Update tab buttons
+  ['dep','pur','reg','tra'].forEach(x=>{
+    const btn=document.getElementById('ttype-'+x);
+    btn.className='type-btn'+(x===t?' t-'+t:'');
+  });
+  // Description
+  document.getElementById('mov-type-desc').innerHTML=cfg.desc;
+  // User label
+  document.getElementById('mov-user-lbl-suffix').textContent=cfg.userLbl;
+  // Show/hide dest + product
+  document.getElementById('mov-dest-group').style.display=cfg.showDest?'block':'none';
+  document.getElementById('mov-product-group').style.display=cfg.showProd?'block':'none';
+  // Op labels
+  document.getElementById('mov-op-sym').textContent=cfg.opSym;
+  document.getElementById('mov-op-sym').className=cfg.opClass;
+  document.getElementById('mov-op-label').textContent=cfg.label;
+  document.getElementById('mov-amt-label').textContent=cfg.amtLbl;
+  // Button style
+  const btn=document.getElementById('btn-apply-mov');
+  btn.className=cfg.btnClass;
+  if(cfg.style) btn.style.cssText=cfg.style; else btn.style.cssText='';
+  btn.textContent=`${cfg.emoji} Confirmar ${cfg.label} ${cfg.emoji}`;
+  updateMovBalance();
+}
+
+function updateMovBalance(){
+  const uid=document.getElementById('mov-user').value;
+  const u=getUser(uid);
+  const prev=u?u.saldo:0;
+  const amt=parseInt(document.getElementById('mov-amount').value)||0;
+  const cfg=MOV_CONFIG[currentMovType];
+  const isNeg=cfg.opSym==='−';
+  const nw=isNeg?prev-amt:prev+amt;
+
+  // User info box
+  const uInfo=document.getElementById('mov-user-info');
+  if(u){
+    uInfo.style.display='flex';
+    document.getElementById('mov-user-current-bal').textContent=fmt(prev)+' Gls';
+    document.getElementById('mov-user-casa-badge').innerHTML=casaBadge(u.casa);
+  } else { uInfo.style.display='none'; }
+
+  // Dest info box
+  if(currentMovType==='tra'){
+    const destId=document.getElementById('mov-dest').value;
+    const dest=getUser(destId);
+    const dInfo=document.getElementById('mov-dest-info');
+    if(dest){ dInfo.style.display='block'; document.getElementById('mov-dest-current-bal').textContent=fmt(dest.saldo)+' Gls'; }
+    else { dInfo.style.display='none'; }
+  }
+
+  // Balance preview
+  document.getElementById('mov-prev-bal').textContent=fmt(prev);
+  document.getElementById('mov-amt-display').textContent=fmt(amt);
+  document.getElementById('mov-amt-display').className='bal-val '+(isNeg?'neg':'pos');
+  const newEl=document.getElementById('mov-new-bal');
+  newEl.textContent=fmt(nw);
+  newEl.className='bal-val'+(nw<0?' neg':nw>prev?' pos':'');
+
+  // Alert
+  const alertEl=document.getElementById('mov-alert');
+  if(isNeg && amt>0 && u && amt>u.saldo){
+    alertEl.style.display='block';
+    alertEl.textContent=`⚠️ Saldo insuficiente — Tiene ${fmt(u.saldo)} Gls, intenta retirar ${fmt(amt)} Gls`;
+  } else { alertEl.style.display='none'; }
+}
+
+function applyMovement(){
+  const uid=document.getElementById('mov-user').value;
+  const amt=parseInt(document.getElementById('mov-amount').value)||0;
+  const nota=document.getElementById('mov-nota').value.trim();
+
+  if(!uid){showNotif('⚠️ Selecciona un estudiante','var(--violet-glow)');return;}
+  if(amt<=0){showNotif('⚠️ Ingresa una cantidad válida (mayor a 0)','var(--violet-glow)');return;}
+
+  const u=getUser(uid);
+  if(!u){showNotif('⚠️ Estudiante no encontrado','#f87171');return;}
+  const prev=u.saldo;
+
+  if(currentMovType==='dep'){
+    u.saldo+=amt;
+    addHistory(uid,u.nombre,'Depósito',amt,prev,u.saldo,nota);
+    showNotif(`✅ +${fmt(amt)} Gls a ${u.nombre} · por ${getOperador()}`,'var(--teal-glow)');
+
+  } else if(currentMovType==='pur'){
+    if(u.saldo<amt){showNotif(`⚠️ Saldo insuficiente — ${u.nombre} tiene ${fmt(u.saldo)} Gls`,'#f87171');return;}
+    const prod=document.getElementById('mov-product').value.trim()||nota||'Compra';
+    u.saldo-=amt;
+    addHistory(uid,u.nombre,'Compra',amt,prev,u.saldo,prod);
+    showNotif(`🛍️ Compra de ${fmt(amt)} Gls para ${u.nombre} · por ${getOperador()}`,'#fca5a5');
+
+  } else if(currentMovType==='reg'){
+    u.saldo+=amt;
+    addHistory(uid,u.nombre,'Regalo',amt,prev,u.saldo,nota||'Regalo especial');
+    showNotif(`🎁 Regalo de ${fmt(amt)} Gls a ${u.nombre} · por ${getOperador()}`,'var(--violet-glow)');
+
+  } else if(currentMovType==='tra'){
+    const destId=document.getElementById('mov-dest').value;
+    if(!destId){showNotif('⚠️ Selecciona el estudiante destino','var(--violet-glow)');return;}
+    if(destId===uid){showNotif('⚠️ El origen y destino no pueden ser el mismo estudiante','var(--violet-glow)');return;}
+    if(u.saldo<amt){showNotif(`⚠️ Saldo insuficiente — ${u.nombre} tiene ${fmt(u.saldo)} Gls`,'#f87171');return;}
+    const dest=getUser(destId);
+    if(!dest){showNotif('⚠️ Estudiante destino no encontrado','#f87171');return;}
+    const prevD=dest.saldo;
+    u.saldo-=amt;
+    dest.saldo+=amt;
+    addHistory(uid,u.nombre,'Transferencia',amt,prev,u.saldo,`→ ${dest.nombre}${nota?' · '+nota:''}`);
+    addHistory(destId,dest.nombre,'Recepción',amt,prevD,dest.saldo,`← ${u.nombre}${nota?' · '+nota:''}`);
+    showNotif(`🔄 ${fmt(amt)} Gls: ${u.nombre} → ${dest.nombre} · por ${getOperador()}`,'#93c5fd');
+  }
+
+  saveAll();
+  // Reset campos
+  document.getElementById('mov-amount').value='';
+  document.getElementById('mov-product').value='';
+  document.getElementById('mov-nota').value='';
+  document.getElementById('mov-alert').style.display='none';
+  // Re-populate selects to show updated saldos
+  populateSelects();
+  renderDashboard();renderHistorial();renderRanking();renderMovRecent();
+  playSound(880,'sine',.25);
+}
+
+function renderMovRecent(){
+  const cont=document.getElementById('mov-recent-list');
+  if(!HISTORY.length){cont.innerHTML='<div style="text-align:center;padding:24px;color:var(--text-dim);font-family:Cinzel,serif;font-size:11px;letter-spacing:.08em">Sin movimientos aún</div>';return;}
+  const recent=HISTORY.slice(0,5);
+  const tc2={Depósito:'dep',Compra:'pur',Regalo:'reg',Transferencia:'tra',Recepción:'dep',Ajuste:'reg',Registro:'dep'};
+  cont.innerHTML=recent.map(h=>{
+    const tc=tc2[h.type]||'dep';
+    const sign=(['Compra','Transferencia'].includes(h.type))?'-':'+';
+    const opStr=h.operador?` · <span style="color:var(--gold-b)">${h.operador}</span>`:'';
+    return `<div class="hist-item">
+      <div class="hist-dot ${tc}"></div>
+      <div class="hist-info">
+        <div class="hist-name">${h.userName}${h.extra?` <span style="color:var(--text-dim);font-size:9px;font-style:italic">(${h.extra})</span>`:''}</div>
+        <div class="hist-meta">${h.ts} · ${h.userId}${opStr}</div>
+      </div>
+      <div>
+        <div class="hist-amount ${tc}">${sign}${fmt(h.amount)} Gls</div>
+        <div class="hist-type-badge">${h.type}</div>
+      </div>
+    </div>`;
+  }).join('')+'<div style="text-align:center;padding:12px 0 4px"><button class="btn btn-sm" style="background:rgba(74,32,128,.3);color:var(--violet-glow);border:1px solid var(--border-v);font-size:9px" onclick="showSection(\'historial\',document.querySelectorAll(\'.nav-item\')[3])">Ver historial completo →</button></div>';
+}
+
+/* ─────────────────────────────────────────────
+   HISTORIAL — MEJORADO
+───────────────────────────────────────────── */
+const typeMap={
+  'Depósito':'dep','Compra':'pur','Regalo':'reg','Transferencia':'tra',
+  'Recepción':'dep','Ajuste':'reg','Registro':'dep'
+};
+const typeEmoji={'Depósito':'🏦','Compra':'🛍️','Regalo':'🎁','Transferencia':'🔄','Recepción':'📥','Ajuste':'⚙️','Registro':'✨'};
+let histPage=0;
+const HIST_PAGE_SIZE=20;
+
+function renderHistSummary(){
+  const el=document.getElementById('hist-summary');
+  if(!el)return;
+  const totDep=HISTORY.filter(h=>h.type==='Depósito'||h.type==='Recepción').reduce((s,h)=>s+h.amount,0);
+  const totPur=HISTORY.filter(h=>h.type==='Compra').reduce((s,h)=>s+h.amount,0);
+  const totReg=HISTORY.filter(h=>h.type==='Regalo').reduce((s,h)=>s+h.amount,0);
+  const totTra=HISTORY.filter(h=>h.type==='Transferencia').reduce((s,h)=>s+h.amount,0);
+  el.innerHTML=`
+    <div class="stat-card" style="padding:14px">
+      <div class="stat-value" style="font-size:16px;color:var(--teal-glow)">${fmt(totDep)}</div>
+      <div class="stat-label">🏦 Total Depositado</div>
+    </div>
+    <div class="stat-card" style="padding:14px">
+      <div class="stat-value" style="font-size:16px;color:#f87171">${fmt(totPur)}</div>
+      <div class="stat-label">🛍️ Total Compras</div>
+    </div>
+    <div class="stat-card" style="padding:14px">
+      <div class="stat-value" style="font-size:16px;color:var(--violet-glow)">${fmt(totReg)}</div>
+      <div class="stat-label">🎁 Total Regalos</div>
+    </div>
+    <div class="stat-card" style="padding:14px">
+      <div class="stat-value" style="font-size:16px;color:#93c5fd">${fmt(totTra)}</div>
+      <div class="stat-label">🔄 Total Transferencias</div>
+    </div>
+  `;
+}
+
+function renderHistorial(){
+  renderHistSummary();
+  const q=(document.getElementById('hist-search')?document.getElementById('hist-search').value:'').toLowerCase();
+  const tf=document.getElementById('hist-filter-type')?document.getElementById('hist-filter-type').value:'';
+  // Filtrar — siempre del más reciente (índice 0) al más antiguo
+  let list=[...HISTORY];
+  if(q) list=list.filter(h=>h.userName.toLowerCase().includes(q)||h.userId.toLowerCase().includes(q)||(h.extra||'').toLowerCase().includes(q));
+  if(tf) list=list.filter(h=>h.type===tf);
+
+  const cont=document.getElementById('hist-container');
+  const pagEl=document.getElementById('hist-pagination');
+  if(!list.length){
+    cont.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-dim);font-family:Cinzel,serif;font-size:11px;letter-spacing:.1em">Sin transacciones para este filtro</div>';
+    if(pagEl) pagEl.innerHTML='';
+    return;
+  }
+
+  // Paginación
+  const totalPages=Math.ceil(list.length/HIST_PAGE_SIZE);
+  if(histPage>=totalPages) histPage=0;
+  const page=list.slice(histPage*HIST_PAGE_SIZE,(histPage+1)*HIST_PAGE_SIZE);
+
+  cont.innerHTML=page.map(h=>{
+    const tc=typeMap[h.type]||'dep';
+    const sign=(['Compra','Transferencia'].includes(h.type))?'-':'+';
+    const em=typeEmoji[h.type]||'✦';
+    const opStr=h.operador?`<span style="color:var(--gold-b);font-size:8px;font-family:'Cinzel',serif;letter-spacing:.06em"> · por ${h.operador}</span>`:'';
+    return `<div class="hist-item">
+      <div class="hist-dot ${tc}"></div>
+      <div class="hist-info">
+        <div class="hist-name">${em} ${h.userName}${h.extra?` <span style="color:var(--text-dim);font-size:9px;font-style:italic"> · ${h.extra}</span>`:''}</div>
+        <div class="hist-meta">📅 ${h.ts} &nbsp;·&nbsp; 🔑 ${h.userId}${opStr}</div>
+        <div style="font-family:'Cinzel',serif;font-size:8px;color:var(--text-dim);letter-spacing:.08em;margin-top:2px">
+          Saldo: ${fmt(h.prevBal)} → ${fmt(h.newBal)} Gls
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="hist-amount ${tc}">${sign}${fmt(h.amount)} Gls</div>
+        <div class="hist-type-badge">${h.type}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Pagination controls
+  if(pagEl && totalPages>1){
+    let pHtml='';
+    if(histPage>0) pHtml+=`<button class="btn btn-sm" style="background:rgba(74,32,128,.3);color:var(--violet-glow);border:1px solid var(--border-v);font-size:9px" onclick="histPage--;renderHistorial()">← Anterior</button>`;
+    pHtml+=`<span style="font-family:'Cinzel',serif;font-size:9px;color:var(--text-dim);letter-spacing:.1em;padding:8px 12px">Página ${histPage+1} / ${totalPages} · ${list.length} registros</span>`;
+    if(histPage<totalPages-1) pHtml+=`<button class="btn btn-sm" style="background:rgba(74,32,128,.3);color:var(--violet-glow);border:1px solid var(--border-v);font-size:9px" onclick="histPage++;renderHistorial()">Siguiente →</button>`;
+    pagEl.innerHTML=pHtml;
+  } else if(pagEl){
+    pagEl.innerHTML=`<span style="font-family:'Cinzel',serif;font-size:9px;color:var(--text-dim);letter-spacing:.1em">${list.length} registro(s)</span>`;
+  }
+}
+
+function clearHistory(){
+  if(!confirm('¿Limpiar TODO el historial de transacciones?\n\nEsta acción no se puede deshacer.'))return;
+  HISTORY=[];histPage=0;saveAll();renderHistorial();renderDashboard();
+  showNotif('🗑️ Historial limpiado','var(--text-dim)');
+}
+
+/* ─────────────────────────────────────────────
+   RANKING
+───────────────────────────────────────────── */
+function renderRanking(){
+  const sorted=[...USERS].sort((a,b)=>b.saldo-a.saldo);
+  document.getElementById('ranking-list').innerHTML=sorted.map((u,i)=>`
+    <div class="rank-item">
+      <div class="rank-pos ${i===0?'p1':i===1?'p2':i===2?'p3':'pn'}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+      <div class="rank-info">
+        <div class="rank-name">${u.nombre}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+          <span class="badge badge-${getCasaClass(u.casa)}">${u.casa}</span>
+          <span style="font-family:Cinzel,serif;font-size:8px;color:var(--text-dim)">${u.id}</span>
+        </div>
+      </div>
+      <div class="rank-balance">${fmt(u.saldo)} Gls</div>
+    </div>
+  `).join('');
+}
+
+/* ─────────────────────────────────────────────
+   MODAL HELPERS
+───────────────────────────────────────────── */
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');});
+});
+
+/* ─────────────────────────────────────────────
+   CALCULADORA
+───────────────────────────────────────────── */
+let lastCalcTotal=0;
+
+function switchCalcTab(id,btn){
+  document.querySelectorAll('.calc-tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.calc-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('calc-tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcDeposits(){
+  const raw=document.getElementById('calc-input').value;
+  if(!raw.trim()){showNotif('⚠️ Pega los mensajes primero','var(--violet-glow)');return;}
+  const regex=/\+(\d{1,3}(?:[.,]\d{3})+|\d{4,})/g;
+  const matches=[...raw.matchAll(regex)];
+  let total=0; const values=[];
+  matches.forEach(m=>{
+    const cleaned=m[1].replace(/[.,]/g,'');
+    const num=parseInt(cleaned,10);
+    if(!isNaN(num)&&num>0){total+=num;values.push(num);}
+  });
+  lastCalcTotal=total;
+  const resultDiv=document.getElementById('calc-result');
+  resultDiv.classList.add('show');
+  document.getElementById('calc-total').textContent=fmt(total)+' Galeones';
+  document.getElementById('calc-count').textContent=`✦ ${values.length} depósito(s) detectado(s)`;
+  const chips=document.getElementById('calc-chips');
+  chips.innerHTML='';
+  values.forEach(v=>{const c=document.createElement('div');c.className='chip';c.textContent=fmt(v);chips.appendChild(c);});
+  playSound(740,'sine',.2);
+  showNotif(`✨ ${values.length} depósito(s) — ${fmt(total)} Gls`);
+}
+
+function clearCalc(){
+  document.getElementById('calc-input').value='';
+  document.getElementById('calc-result').classList.remove('show');
+  lastCalcTotal=0;
+  showNotif('🗑️ Limpiado','var(--text-dim)');
+}
+
+function sendToRecibo(){
+  if(lastCalcTotal===0){showNotif('⚠️ Primero calcula depósitos','var(--violet-glow)');return;}
+  document.getElementById('r-deposited').value=fmt(lastCalcTotal);
+  updateRBalance();
+  switchCalcTab('recibo',document.querySelectorAll('.calc-tab-btn')[1]);
+  showNotif(`📨 Total enviado al recibo: ${fmt(lastCalcTotal)} Gls`);
+}
+
+/* ─────────────────────────────────────────────
+   RECEIPT GENERATOR
+───────────────────────────────────────────── */
+let currentRType='deposit';
+
+function setRType(t){
+  currentRType=t;
+  const dep=document.getElementById('r-type-dep');
+  const pur=document.getElementById('r-type-pur');
+  dep.className='type-btn'+(t==='deposit'?' t-dep':'');
+  pur.className='type-btn'+(t==='purchase'?' t-pur':'');
+  document.getElementById('r-product-wrap').className='purchase-only'+(t==='purchase'?' show':'');
+  document.getElementById('r-saldo-op').textContent=t==='purchase'?'−':'+';
+  document.getElementById('r-saldo-op').className='saldo-op'+(t==='purchase'?' minus':'');
+  document.getElementById('r-saldo-lbl').textContent=t==='purchase'?'Compra':'Depositado';
+  document.getElementById('r-dep-label').textContent=t==='purchase'?'🛍️ Monto de la Compra':'✨ Total Depositado (auto)';
+  document.getElementById('r-btn-gen').textContent=t==='purchase'?'🛍️ Generar Comprobantes de Compra 🛍️':'✨ Generar Informe Arcano ✨';
+  document.getElementById('r-btn-gen').className='btn '+(t==='purchase'?'btn-red':'btn-gold')+' btn-full';
+  updateRBalance();
+}
+
+function updateRBalance(){
+  const prev=parseN(document.getElementById('r-prev').value)||0;
+  const dep=parseN(document.getElementById('r-deposited').value)||0;
+  const final=currentRType==='purchase'?prev-dep:prev+dep;
+  document.getElementById('r-disp-prev').textContent=fmt(prev);
+  document.getElementById('r-disp-dep').textContent=fmt(dep);
+  const finalEl=document.getElementById('r-final');
+  finalEl.value=fmt(final)+' Galeones';
+  finalEl.style.color=final<0?'#f87171':'';
+}
+
+function getHouseData(house){
+  const d={
+    'Gryffindor':{emoji:'🦁',color1:'#7f1d1d',color2:'#991b1b',accent:'#fbbf24'},
+    'Slytherin':{emoji:'🐍',color1:'#14532d',color2:'#15803d',accent:'#a3e635'},
+    'Ravenclaw':{emoji:'🦅',color1:'#1e3a5f',color2:'#1d4ed8',accent:'#93c5fd'},
+    'Hufflepuff':{emoji:'🦡',color1:'#78350f',color2:'#b45309',accent:'#fde68a'},
+  };
+  return d[house]||d['Gryffindor'];
+}
+
+function formatDate(){
+  const now=new Date();
+  const d=now.toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
+  const t=now.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  return{date:d,time:t,full:`${d} · ${t}`};
+}
+
+function generateCode(){return 'ARC-'+Math.random().toString(36).slice(2,8).toUpperCase();}
+
+function generateReceipt(){
+  if(currentRType==='purchase') generatePurchaseReceipts();
+  else generateDepositReceipt();
+}
+
+/* ── CANVAS HELPERS ── */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function drawOrnLine(c,W,y,color,alpha){
+  c.save();c.globalAlpha=alpha;
+  const g=c.createLinearGradient(0,y,W,y);g.addColorStop(0,'transparent');g.addColorStop(.15,color);g.addColorStop(.85,color);g.addColorStop(1,'transparent');
+  c.strokeStyle=g;c.lineWidth=1.5;c.beginPath();c.moveTo(70,y);c.lineTo(W-70,y);c.stroke();
+  c.fillStyle=color;c.font='24px Georgia';c.textAlign='center';c.fillText('⚜',W/2,y+12);c.restore();
+}
+
+function drawSection(c,W,y,title){c.font='bold 24px Georgia';c.fillStyle='#e0a820';c.textAlign='center';c.fillText(title,W/2,y);}
+
+function drawField(c,W,y,label,value,icon){
+  const pX=70,fW=W-pX*2,fH=90;
+  const bg=c.createLinearGradient(pX,y,pX+fW,y+fH);bg.addColorStop(0,'rgba(55,25,100,.85)');bg.addColorStop(1,'rgba(35,12,70,.9)');
+  c.fillStyle=bg;roundRect(c,pX,y,fW,fH,14);c.fill();
+  c.strokeStyle='rgba(160,120,240,.55)';c.lineWidth=1.5;roundRect(c,pX,y,fW,fH,14);c.stroke();
+  c.font='bold 18px Georgia';c.fillStyle='#e0a820';c.textAlign='left';c.fillText(label,pX+24,y+30);
+  c.font='bold 30px Georgia';c.fillStyle='#ffffff';c.fillText(`${icon}  ${value}`,pX+24,y+68);
+  return y+fH;
+}
+
+function drawCorner(c,x,y,corner){
+  c.save();c.translate(x,y);c.rotate([0,Math.PI/2,-Math.PI/2,Math.PI][corner]);
+  c.strokeStyle='#ffd700';c.lineWidth=3;c.globalAlpha=.75;c.beginPath();c.moveTo(-22,0);c.lineTo(0,0);c.lineTo(0,22);c.stroke();
+  c.fillStyle='#ffd700';c.font='20px Georgia';c.textAlign='center';c.fillText('✦',0,0);c.restore();
+}
+
+function buildCanvasBg(c,W,H){
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a0a30');bg.addColorStop(.5,'#1e0b36');bg.addColorStop(1,'#150828');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  const cg=c.createRadialGradient(W/2,H*.3,0,W/2,H*.3,700);cg.addColorStop(0,'rgba(120,60,220,.35)');cg.addColorStop(1,'transparent');c.fillStyle=cg;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.07;for(let i=0;i<W;i+=80)for(let j=0;j<H;j+=80){c.strokeStyle='#d4920f';c.lineWidth=.7;c.strokeRect(i,j,80,80);}c.restore();
+  const bG=c.createLinearGradient(0,0,W,H);bG.addColorStop(0,'#ffd700');bG.addColorStop(.5,'#b57bee');bG.addColorStop(1,'#ffd700');
+  c.strokeStyle=bG;c.lineWidth=10;roundRect(c,22,22,W-44,H-44,28);c.stroke();
+  c.strokeStyle='rgba(255,215,0,.35)';c.lineWidth=2;roundRect(c,38,38,W-76,H-76,22);c.stroke();
+  const tG=c.createRadialGradient(W/2,0,0,W/2,0,600);tG.addColorStop(0,'rgba(100,50,200,.5)');tG.addColorStop(1,'transparent');c.fillStyle=tG;c.fillRect(0,0,W,600);
+}
+
+function generateDepositReceipt(){
+  const name    = document.getElementById('r-name').value.trim()||'Estudiante Arcano';
+  const house   = document.getElementById('r-house').value;
+  const idNum   = document.getElementById('r-id-num').value.trim();
+  const arcId   = idNum?'AUR-'+String(parseInt(idNum,10)).padStart(3,'0'):'—';
+  const advisor = document.getElementById('r-advisor').value.trim();
+  const key     = document.getElementById('r-key').value.trim();
+  const prevRaw = parseN(document.getElementById('r-prev').value);
+  const depRaw  = parseN(document.getElementById('r-deposited').value);
+  const finalRaw= prevRaw + depRaw;
+  const hd = getHouseData(house);
+  const dt = formatDate();
+  const code = generateCode();
+
+  const W=1080, H=1920;
+  const rc=document.getElementById('receipt-canvas');
+  rc.width=W; rc.height=H;
+  const c=rc.getContext('2d');
+  buildCanvasBg(c,W,H);
+
+  let y=80;
+
+  /* ── CABECERA ── */
+  c.font='bold 26px Georgia';
+  c.fillStyle='rgba(255,215,0,.78)';
+  c.textAlign='center';
+  c.fillText('✦  INFORME DE ACTIVIDAD BANCARIA  ✦', W/2, y); y+=56;
+
+  // Título en DOS líneas grande
+  const tG=c.createLinearGradient(0,y-50,0,y+80);
+  tG.addColorStop(0,'#fff0a0'); tG.addColorStop(0.4,'#ffd700');
+  tG.addColorStop(0.7,'#f0ac1a'); tG.addColorStop(1,'#c9860a');
+  c.fillStyle=tG;
+  c.font='bold 72px Georgia';
+  c.fillText('GRAN BANCO ARCANO', W/2, y); y+=78;
+  c.font='bold 64px Georgia';
+  c.fillText('DE AURORA', W/2, y); y+=28;
+
+  drawOrnLine(c,W,y,'#ffd700',.9); y+=50;
+
+  /* ── BADGE DE CASA ── */
+  const bW=520,bH=80,bx=(W-bW)/2;
+  const bG=c.createLinearGradient(bx,y,bx+bW,y+bH);
+  bG.addColorStop(0,hd.color1); bG.addColorStop(1,hd.color2);
+  c.fillStyle=bG; roundRect(c,bx,y,bW,bH,42); c.fill();
+  c.shadowColor=hd.accent; c.shadowBlur=20;
+  c.strokeStyle=hd.accent; c.lineWidth=3; c.stroke(); c.shadowBlur=0;
+  c.font='bold 34px Georgia'; c.fillStyle=hd.accent; c.textAlign='center';
+  c.fillText(`${hd.emoji}  CASA ${house.toUpperCase()}  ${hd.emoji}`, W/2, y+52); y+=bH+44;
+
+  /* ── DATOS DEL PORTADOR ── */
+  drawSection(c,W,y,'◈  DATOS DEL PORTADOR  ◈'); y+=54;
+  const fields=[
+    {label:'NOMBRE MÁGICO',   value:name,                       icon:'✦'},
+    {label:'ID ARCANO',       value:arcId,                      icon:'🔑'},
+  ];
+  if(advisor) fields.push({label:'ASESOR BANCARIO', value:'Atendido por: '+advisor, icon:'🧙'});
+  if(key)     fields.push({label:'CLAVE SECRETA',   value:key,                      icon:'🔐'});
+  fields.forEach(f=>{ y=drawField(c,W,y,f.label,f.value,f.icon); y+=14; });
+
+  y+=18; drawOrnLine(c,W,y,'#8b5cf6',.6); y+=50;
+
+  /* ── ESTADO DE LA BÓVEDA (tarjetas) ── */
+  drawSection(c,W,y,'◈  ESTADO DE LA BÓVEDA  ◈'); y+=50;
+
+  const gap=22, cardW=(W-100-gap*2)/3;
+  const cards=[
+    {label:'SALDO ANTERIOR', value:fmt(prevRaw),   bgA:'rgba(50,20,100,.95)',bgB:'rgba(70,30,130,.9)', border:'#a78bfa',lc:'#d0b8ff',vc:'#e0d0ff',gl:'rgba(167,139,250,.4)'},
+    {label:'DEPÓSITO',       value:'+'+fmt(depRaw),bgA:'rgba(5,61,43,.95)',  bgB:'rgba(15,118,110,.9)',border:'#34d399',lc:'#a7f3d0',vc:'#34d399',gl:'rgba(52,211,153,.4)'},
+    {label:'SALDO FINAL',    value:fmt(finalRaw),  bgA:'rgba(80,50,0,.95)', bgB:'rgba(110,70,0,.9)',  border:'#ffd700',lc:'#ffe878',vc:'#ffd700',gl:'rgba(255,215,0,.5)',big:true},
+  ];
+  const cH=170;
+  cards.forEach((card,i)=>{
+    const cx=50+i*(cardW+gap), cy=y, chh=card.big?cH+30:cH;
+    c.shadowColor=card.gl; c.shadowBlur=28;
+    const cg=c.createLinearGradient(cx,cy,cx,cy+chh);
+    cg.addColorStop(0,card.bgA); cg.addColorStop(1,card.bgB);
+    c.fillStyle=cg; roundRect(c,cx,cy,cardW,chh,18); c.fill();
+    c.strokeStyle=card.border; c.lineWidth=card.big?3:2; c.stroke(); c.shadowBlur=0;
+    c.font='bold 17px Georgia'; c.fillStyle=card.lc; c.textAlign='center';
+    c.fillText(card.label, cx+cardW/2, cy+38);
+    let vS=card.big?44:36;
+    c.font=`bold ${vS}px Georgia`;
+    while(c.measureText(card.value).width>cardW-20&&vS>16){vS-=2;c.font=`bold ${vS}px Georgia`;}
+    c.fillStyle=card.vc;
+    if(card.big){c.shadowColor='rgba(255,215,0,.6)';c.shadowBlur=16;}
+    c.fillText(card.value, cx+cardW/2, cy+38+vS+16); c.shadowBlur=0;
+    c.font='bold 15px Georgia'; c.fillStyle=card.lc; c.globalAlpha=.72;
+    c.fillText('Galeones', cx+cardW/2, cy+chh-16); c.globalAlpha=1;
+  });
+  y+=cH+50;
+
+  /* ── BADGE ESTADO DE CUENTA: ACTIVO ── */
+  const actW=860, actH=72, actX=(W-actW)/2;
+  const actG=c.createLinearGradient(actX,y,actX+actW,y+actH);
+  actG.addColorStop(0,'rgba(5,70,50,.95)'); actG.addColorStop(1,'rgba(10,120,90,.9)');
+  c.fillStyle=actG; roundRect(c,actX,y,actW,actH,38); c.fill();
+  c.shadowColor='rgba(52,211,153,.5)'; c.shadowBlur=18;
+  c.strokeStyle='#34d399'; c.lineWidth=2.5; c.stroke(); c.shadowBlur=0;
+  c.font='bold 30px Georgia'; c.fillStyle='#a7f3d0'; c.textAlign='center';
+  c.fillText('✓  ESTADO DE CUENTA: ACTIVO', W/2, y+46); y+=actH+50;
+
+  drawOrnLine(c,W,y,'#8b5cf6',.55); y+=50;
+
+  /* ── REGISTRO ARCANO ── */
+  drawSection(c,W,y,'◈  REGISTRO ARCANO  ◈'); y+=52;
+
+  // Texto mágico - línea 1
+  c.font='italic 26px Georgia';
+  c.fillStyle='rgba(196,181,253,.88)';
+  c.textAlign='center';
+  const line1='Tu saldo ha sido armonizado con los Registros Arcanos del';
+  c.fillText(line1, W/2, y); y+=40;
+  // Línea 2 - énfasis dorado
+  const tG2=c.createLinearGradient(0,y-26,0,y+6);
+  tG2.addColorStop(0,'#fff0a0'); tG2.addColorStop(0.5,'#ffd700'); tG2.addColorStop(1,'#f0ac1a');
+  c.fillStyle=tG2;
+  c.font='bold italic 28px Georgia';
+  c.shadowColor='rgba(255,215,0,.4)'; c.shadowBlur=10;
+  c.fillText('GRAN BANCO ARCANO DE AURORA.', W/2, y); c.shadowBlur=0; y+=52;
+  // Línea 3
+  c.font='italic 24px Georgia'; c.fillStyle='rgba(196,181,253,.78)';
+  c.fillText('Cada transacción deja una huella en el Libro Dorado.', W/2, y); y+=38;
+  // Línea 4
+  c.fillText('Administra tu fortuna con sabiduría y honor.', W/2, y); y+=56;
+
+  drawOrnLine(c,W,y,'#ffd700',.7); y+=50;
+
+  /* ── FECHA DE ACTUALIZACIÓN ── */
+  c.font='bold 20px Georgia';
+  c.fillStyle='rgba(255,215,0,.72)';
+  c.textAlign='center';
+  c.fillText('FECHA DE ACTUALIZACIÓN', W/2, y); y+=36;
+  c.font='bold 28px Georgia';
+  c.fillStyle='#ffd700';
+  c.shadowColor='rgba(255,215,0,.4)'; c.shadowBlur=10;
+  c.fillText(dt.full, W/2, y); c.shadowBlur=0; y+=28;
+
+  /* ── FOOTER COMPLETO ── */
+  const fY=H-220;
+  const fG=c.createLinearGradient(0,fY,0,H);
+  fG.addColorStop(0,'rgba(74,32,128,.35)'); fG.addColorStop(1,'rgba(20,8,40,.95)');
+  c.fillStyle=fG; c.fillRect(0,fY,W,H-fY);
+
+  c.font='bold 30px Georgia'; c.fillStyle='#ffd700';
+  c.shadowColor='rgba(255,215,0,.4)'; c.shadowBlur=14;
+  c.textAlign='center';
+  c.fillText('GRAN BANCO ARCANO DE AURORA', W/2, fY+46); c.shadowBlur=0;
+
+  c.font='bold 20px Georgia'; c.fillStyle='#c4b5fd';
+  c.fillText('Sistema Económico Oficial del Colegio Mágico Aurora', W/2, fY+82);
+
+  c.font='italic 17px Georgia'; c.fillStyle='rgba(167,139,250,.7)';
+  c.fillText('Dirección Suprema del Proyecto · Prosperidad eterna para los guardianes de Aurora', W/2, fY+114);
+
+  // Línea Dementor
+  c.font='bold 20px Georgia'; c.fillStyle='rgba(252,165,165,.85)';
+  c.shadowColor='rgba(248,113,113,.4)'; c.shadowBlur=10;
+  c.fillText('⚡ Vigilado por el DEMENTOR JULIÁN RIDDLE ⚡', W/2, fY+158); c.shadowBlur=0;
+
+  drawCorner(c,45,45,0); drawCorner(c,W-45,45,1);
+  drawCorner(c,45,H-45,2); drawCorner(c,W-45,H-45,3);
+
+  const prev=document.getElementById('receipt-preview');
+  prev.src=rc.toDataURL('image/png'); prev.style.display='block';
+  document.getElementById('r-panel-deposit').style.display='block';
+  document.getElementById('r-panel-purchase').style.display='none';
+  playSound(1000,'sine',.2); showNotif('✨ ¡Informe Arcano generado!');
+}
+
+function generatePurchaseReceipts(){
+  const name    = document.getElementById('r-name').value.trim()||'Estudiante Arcano';
+  const house   = document.getElementById('r-house').value;
+  const idNum   = document.getElementById('r-id-num').value.trim();
+  const arcId   = idNum?'AUR-'+String(parseInt(idNum,10)).padStart(3,'0'):'—';
+  const advisor = document.getElementById('r-advisor').value.trim();
+  const product = document.getElementById('r-product').value.trim()||'Artículo de la Tienda';
+  const prevRaw = parseN(document.getElementById('r-prev').value);
+  const amtRaw  = parseN(document.getElementById('r-deposited').value);
+  const finalRaw= prevRaw - amtRaw;
+  const hd      = getHouseData(house);
+  const dt      = formatDate();
+  const code    = 'BA-'+Math.random().toString(36).substr(2,4).toUpperCase();
+
+  /* ══════════════════════════════
+     HELPERS locales (idénticos al original)
+  ══════════════════════════════ */
+  function _drawField(c,W,y,label,value,icon){
+    const pX=70, fW=W-pX*2, fH=90;
+    const bg=c.createLinearGradient(pX,y,pX+fW,y+fH);
+    bg.addColorStop(0,'rgba(55,25,100,0.85)'); bg.addColorStop(1,'rgba(35,12,70,0.9)');
+    c.fillStyle=bg; roundRect(c,pX,y,fW,fH,14); c.fill();
+    const hl=c.createLinearGradient(pX,y,pX,y+28);
+    hl.addColorStop(0,'rgba(255,255,255,0.1)'); hl.addColorStop(1,'transparent');
+    c.fillStyle=hl; roundRect(c,pX+2,y+2,fW-4,28,12); c.fill();
+    c.strokeStyle='rgba(160,120,240,0.55)'; c.lineWidth=1.5;
+    roundRect(c,pX,y,fW,fH,14); c.stroke();
+    c.font='bold 18px Georgia'; c.fillStyle='#e0a820'; c.textAlign='left';
+    c.fillText(label,pX+24,y+30);
+    c.font='bold 30px Georgia'; c.fillStyle='#ffffff';
+    c.fillText(`${icon}  ${value}`,pX+24,y+68);
+    return y+fH;
+  }
+
+  function _drawStoreField(c,W,y,label,value,icon){
+    const pX=50, fW=W-pX*2, fH=90;
+    const bg=c.createLinearGradient(pX,y,pX+fW,y+fH);
+    bg.addColorStop(0,'rgba(80,20,20,0.85)'); bg.addColorStop(1,'rgba(50,10,10,0.9)');
+    c.fillStyle=bg; roundRect(c,pX,y,fW,fH,14); c.fill();
+    const hl=c.createLinearGradient(pX,y,pX,y+28);
+    hl.addColorStop(0,'rgba(255,255,255,0.08)'); hl.addColorStop(1,'transparent');
+    c.fillStyle=hl; roundRect(c,pX+2,y+2,fW-4,28,12); c.fill();
+    c.strokeStyle='rgba(220,80,80,0.45)'; c.lineWidth=1.5;
+    roundRect(c,pX,y,fW,fH,14); c.stroke();
+    c.font='bold 18px Georgia'; c.fillStyle='#fb923c'; c.textAlign='left';
+    c.fillText(label,pX+24,y+30);
+    c.font='bold 30px Georgia'; c.fillStyle='#ffffff';
+    c.fillText(`${icon}  ${value}`,pX+24,y+68);
+    return y+fH;
+  }
+
+  function _ornLine(c,W,y,color,alpha){
+    c.save(); c.globalAlpha=alpha;
+    const g=c.createLinearGradient(0,y,W,y);
+    g.addColorStop(0,'transparent'); g.addColorStop(0.15,color);
+    g.addColorStop(0.85,color); g.addColorStop(1,'transparent');
+    c.strokeStyle=g; c.lineWidth=1.5;
+    c.beginPath(); c.moveTo(70,y); c.lineTo(W-70,y); c.stroke();
+    c.fillStyle=color; c.font='24px Georgia'; c.textAlign='center';
+    c.fillText('⚜',W/2,y+12); c.restore();
+  }
+
+  function _section(c,W,y,title){
+    c.font='bold 24px Georgia'; c.fillStyle='#e0a820'; c.textAlign='center';
+    c.fillText(title,W/2,y);
+  }
+
+  function _corner(c,x,y,corner){
+    c.save(); c.translate(x,y); c.rotate([0,Math.PI/2,-Math.PI/2,Math.PI][corner]);
+    c.strokeStyle='#ffd700'; c.lineWidth=3; c.globalAlpha=0.75;
+    c.beginPath(); c.moveTo(-22,0); c.lineTo(0,0); c.lineTo(0,22); c.stroke();
+    c.fillStyle='#ffd700'; c.font='20px Georgia'; c.textAlign='center';
+    c.fillText('✦',0,0); c.restore();
+  }
+
+  /* ══════════════════════════════
+     RECIBO TIENDA
+  ══════════════════════════════ */
+  {
+    const storeFields=[
+      {label:'CLIENTE', value:name, icon:'✦'},
+      {label:'CASA',    value:house.replace(/[🦁🐍🦅🦡]\s*/,''), icon:hd.emoji},
+      {label:'PRODUCTO',value:product, icon:'🛒'},
+    ];
+    if(advisor) storeFields.push({label:'ATENDIDO POR',value:advisor,icon:'🧙'});
+
+    const W=800;
+    const extraFields=storeFields.length-3;
+    const H=1420+(extraFields*102);
+
+    const rc=document.getElementById('store-receipt-canvas');
+    rc.width=W; rc.height=H;
+    const c=rc.getContext('2d');
+
+    /* Fondo */
+    const bg=c.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#1a0808'); bg.addColorStop(0.5,'#2a0e0e'); bg.addColorStop(1,'#150505');
+    c.fillStyle=bg; c.fillRect(0,0,W,H);
+    const glow=c.createRadialGradient(W/2,H*0.2,0,W/2,H*0.2,500);
+    glow.addColorStop(0,'rgba(180,30,30,0.3)'); glow.addColorStop(1,'transparent');
+    c.fillStyle=glow; c.fillRect(0,0,W,H);
+    c.save(); c.globalAlpha=0.06;
+    for(let i=0;i<W;i+=60) for(let j=0;j<H;j+=60){c.strokeStyle='#c9860a';c.lineWidth=0.6;c.strokeRect(i,j,60,60);}
+    c.restore();
+
+    /* Borde */
+    const bGrad=c.createLinearGradient(0,0,W,H);
+    bGrad.addColorStop(0,'#ffd700'); bGrad.addColorStop(0.35,'#dc2626');
+    bGrad.addColorStop(0.65,'#ffd700'); bGrad.addColorStop(1,'#dc2626');
+    c.strokeStyle=bGrad; c.lineWidth=8; roundRect(c,16,16,W-32,H-32,22); c.stroke();
+    c.strokeStyle='rgba(220,38,38,0.3)'; c.lineWidth=2; roundRect(c,30,30,W-60,H-60,16); c.stroke();
+
+    let y=70;
+
+    /* Cabecera */
+    c.font='bold 22px Georgia'; c.fillStyle='rgba(255,215,0,0.7)'; c.textAlign='center';
+    c.fillText('✦  TIENDA ARCANA DE AURORA  ✦',W/2,y); y+=50;
+    const tG=c.createLinearGradient(0,y-40,0,y+10);
+    tG.addColorStop(0,'#fff0a0'); tG.addColorStop(0.5,'#ffd700'); tG.addColorStop(1,'#c9860a');
+    c.fillStyle=tG; c.font='bold 46px Georgia'; c.fillText('BANCO ARCANO',W/2,y); y+=50;
+    c.font='bold 40px Georgia'; c.fillText('DE AURORA',W/2,y); y+=20;
+
+    _ornLine(c,W,y,'#dc2626',0.8); y+=44;
+
+    /* Badge comprobante */
+    const bw=380,bh=62,bx=(W-bw)/2;
+    const badgeG=c.createLinearGradient(bx,y,bx+bw,y+bh);
+    badgeG.addColorStop(0,'#7f1d1d'); badgeG.addColorStop(1,'#991b1b');
+    c.fillStyle=badgeG; roundRect(c,bx,y,bw,bh,35); c.fill();
+    c.shadowColor='#dc2626'; c.shadowBlur=14; c.strokeStyle='#fca5a5'; c.lineWidth=2; c.stroke(); c.shadowBlur=0;
+    c.font='bold 26px Georgia'; c.fillStyle='#fca5a5'; c.textAlign='center';
+    c.fillText('🏪  COMPROBANTE DE COMPRA  🏪',W/2,y+42); y+=bh+44;
+
+    /* Badge casa */
+    const hw=320,hh=52,hx=(W-hw)/2;
+    const hbg=c.createLinearGradient(hx,y,hx+hw,y+hh);
+    hbg.addColorStop(0,hd.color1); hbg.addColorStop(1,hd.color2);
+    c.fillStyle=hbg; roundRect(c,hx,y,hw,hh,30); c.fill();
+    c.shadowColor=hd.accent; c.shadowBlur=10; c.strokeStyle=hd.accent; c.lineWidth=2; c.stroke(); c.shadowBlur=0;
+    c.font='bold 24px Georgia'; c.fillStyle=hd.accent;
+    c.fillText(`${hd.emoji} CASA ${house.toUpperCase()} ${hd.emoji}`,W/2,y+36); y+=hh+44;
+
+    /* Campos */
+    _section(c,W,y,'◈  DATOS DE LA COMPRA  ◈'); y+=50;
+    storeFields.forEach(f=>{ y=_drawStoreField(c,W,y,f.label,f.value,f.icon); y+=12; });
+
+    y+=16; _ornLine(c,W,y,'#dc2626',0.6); y+=44;
+
+    /* Monto */
+    _section(c,W,y,'◈  MONTO PAGADO  ◈'); y+=50;
+    const amtW=W-100,amtH=110,amtX=50;
+    const amtGrad=c.createLinearGradient(amtX,y,amtX+amtW,y+amtH);
+    amtGrad.addColorStop(0,'rgba(80,5,5,0.95)'); amtGrad.addColorStop(1,'rgba(120,10,10,0.9)');
+    c.fillStyle=amtGrad; roundRect(c,amtX,y,amtW,amtH,16); c.fill();
+    c.shadowColor='rgba(220,38,38,0.5)'; c.shadowBlur=18;
+    c.strokeStyle='#f87171'; c.lineWidth=2.5; c.stroke(); c.shadowBlur=0;
+    c.font='bold 22px Georgia'; c.fillStyle='#fca5a5'; c.textAlign='center';
+    c.fillText('GALEONES PAGADOS',W/2,y+36);
+    c.font='bold 52px Georgia'; c.fillStyle='#f87171';
+    c.shadowColor='rgba(248,113,113,0.5)'; c.shadowBlur=12;
+    c.fillText(fmt(amtRaw),W/2,y+90); c.shadowBlur=0;
+    y+=amtH+40;
+
+    _ornLine(c,W,y,'#ffd700',0.5); y+=40;
+
+    /* Código y fecha */
+    c.font='bold 22px Georgia'; c.fillStyle='rgba(255,215,0,0.8)'; c.textAlign='center';
+    c.fillText('CÓDIGO DE RECIBO',W/2,y); y+=34;
+    c.font='bold 34px Georgia'; c.fillStyle='#ffd700';
+    c.shadowColor='rgba(255,215,0,0.4)'; c.shadowBlur=10;
+    c.fillText(code,W/2,y); c.shadowBlur=0; y+=44;
+    c.font='bold 20px Georgia'; c.fillStyle='rgba(255,215,0,0.7)';
+    c.fillText('FECHA',W/2,y); y+=30;
+    c.font='bold 24px Georgia'; c.fillStyle='#ffd700';
+    c.fillText(dt.full,W/2,y); y+=50;
+
+    _ornLine(c,W,y,'#dc2626',0.7); y+=44;
+
+    /* Footer */
+    c.font='bold 24px Georgia'; c.fillStyle='#ffd700';
+    c.shadowColor='rgba(255,215,0,0.3)'; c.shadowBlur=8; c.textAlign='center';
+    c.fillText('GRAN BANCO ARCANO DE AURORA',W/2,y); c.shadowBlur=0; y+=36;
+    c.font='italic 18px Georgia'; c.fillStyle='#fca5a5';
+    c.fillText('Este recibo no muestra el saldo de la cuenta',W/2,y); y+=32;
+    c.font='bold 16px Georgia'; c.fillStyle='rgba(252,165,165,0.7)';
+    c.fillText('⚡ Vigilado por el DEMENTOR JULIÁN RIDDLE ⚡',W/2,y);
+
+    _corner(c,45,45,0); _corner(c,W-45,45,1); _corner(c,45,H-45,2); _corner(c,W-45,H-45,3);
+
+    const sp=document.getElementById('store-receipt-preview');
+    sp.src=rc.toDataURL('image/png'); sp.style.display='block';
+  }
+
+  /* ══════════════════════════════
+     RECIBO CUENTA
+  ══════════════════════════════ */
+  {
+    const acFields=[
+      {label:'NOMBRE MÁGICO',value:name,   icon:'✦'},
+      {label:'ID ARCANO',    value:arcId,  icon:'🔑'},
+    ];
+    if(advisor) acFields.push({label:'ATENDIDO POR',value:advisor,icon:'🧙'});
+
+    const W=800;
+    const extraFields=acFields.length-2;
+    const H=1400+(extraFields*102);
+
+    const rc=document.getElementById('account-receipt-canvas');
+    rc.width=W; rc.height=H;
+    const c=rc.getContext('2d');
+
+    /* Fondo morado */
+    const bg=c.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#1a0a30'); bg.addColorStop(0.5,'#240d40'); bg.addColorStop(1,'#150828');
+    c.fillStyle=bg; c.fillRect(0,0,W,H);
+    const glow=c.createRadialGradient(W/2,H*0.25,0,W/2,H*0.25,500);
+    glow.addColorStop(0,'rgba(120,60,220,0.35)'); glow.addColorStop(1,'transparent');
+    c.fillStyle=glow; c.fillRect(0,0,W,H);
+    c.save(); c.globalAlpha=0.07;
+    for(let i=0;i<W;i+=70) for(let j=0;j<H;j+=70){c.strokeStyle='#d4920f';c.lineWidth=0.6;c.strokeRect(i,j,70,70);}
+    c.restore();
+
+    /* Borde dorado-violeta */
+    const bGrad=c.createLinearGradient(0,0,W,H);
+    bGrad.addColorStop(0,'#ffd700'); bGrad.addColorStop(0.5,'#b57bee'); bGrad.addColorStop(1,'#ffd700');
+    c.strokeStyle=bGrad; c.lineWidth=8; roundRect(c,16,16,W-32,H-32,22); c.stroke();
+    c.strokeStyle='rgba(255,215,0,0.3)'; c.lineWidth=2; roundRect(c,30,30,W-60,H-60,16); c.stroke();
+
+    let y=70;
+
+    /* Cabecera */
+    c.font='bold 22px Georgia'; c.fillStyle='rgba(255,215,0,0.75)'; c.textAlign='center';
+    c.fillText('✦  COMPROBANTE BANCARIO  ✦',W/2,y); y+=50;
+    const tG=c.createLinearGradient(0,y-40,0,y+10);
+    tG.addColorStop(0,'#fff0a0'); tG.addColorStop(0.5,'#ffd700'); tG.addColorStop(1,'#c9860a');
+    c.fillStyle=tG; c.font='bold 46px Georgia'; c.fillText('BANCO ARCANO',W/2,y); y+=50;
+    c.font='bold 40px Georgia'; c.fillText('DE AURORA',W/2,y); y+=20;
+
+    _ornLine(c,W,y,'#ffd700',0.9); y+=44;
+
+    /* Badge casa */
+    const bw=380,bh=62,bx=(W-bw)/2;
+    const hbg=c.createLinearGradient(bx,y,bx+bw,y+bh);
+    hbg.addColorStop(0,hd.color1); hbg.addColorStop(1,hd.color2);
+    c.fillStyle=hbg; roundRect(c,bx,y,bw,bh,35); c.fill();
+    c.shadowColor=hd.accent; c.shadowBlur=12; c.strokeStyle=hd.accent; c.lineWidth=2; c.stroke(); c.shadowBlur=0;
+    c.font='bold 26px Georgia'; c.fillStyle=hd.accent;
+    c.fillText(`${hd.emoji} CASA ${house.toUpperCase()} ${hd.emoji}`,W/2,y+42); y+=bh+44;
+
+    /* Campos portador */
+    _section(c,W,y,'◈  DATOS DEL PORTADOR  ◈'); y+=50;
+    acFields.forEach(f=>{ y=_drawField(c,W,y,f.label,f.value,f.icon); y+=12; });
+
+    y+=16; _ornLine(c,W,y,'#8b5cf6',0.6); y+=44;
+
+    /* Tarjetas balance */
+    _section(c,W,y,'◈  DETALLE DE LA TRANSACCIÓN  ◈'); y+=50;
+    const gap=22, cardW=(W-100-gap*2)/3;
+    const acCards=[
+      {label:'SALDO ANTERIOR',value:fmt(prevRaw),     bgA:'rgba(50,20,100,0.95)',bgB:'rgba(70,30,130,0.9)', borderCol:'#a78bfa',labelCol:'#d0b8ff',valueCol:'#e0d0ff',glowCol:'rgba(167,139,250,0.4)'},
+      {label:'COMPRA',        value:'−'+fmt(amtRaw),  bgA:'rgba(80,5,5,0.95)',  bgB:'rgba(110,10,10,0.9)',  borderCol:'#f87171',labelCol:'#fca5a5',valueCol:'#f87171', glowCol:'rgba(248,113,113,0.4)'},
+      {label:'SALDO FINAL',   value:fmt(finalRaw),    bgA:'rgba(80,50,0,0.95)', bgB:'rgba(110,70,0,0.9)',   borderCol:'#ffd700',labelCol:'#ffe878',valueCol:'#ffd700', glowCol:'rgba(255,215,0,0.5)',big:true},
+    ];
+    const cardH_base=160;
+    acCards.forEach((card,i)=>{
+      const cx=50+i*(cardW+gap), cardH=card.big?cardH_base+30:cardH_base, cy=y;
+      c.shadowColor=card.glowCol; c.shadowBlur=28;
+      const cg=c.createLinearGradient(cx,cy,cx,cy+cardH);
+      cg.addColorStop(0,card.bgA); cg.addColorStop(1,card.bgB);
+      c.fillStyle=cg; roundRect(c,cx,cy,cardW,cardH,18); c.fill();
+      c.strokeStyle=card.borderCol; c.lineWidth=card.big?3:2; c.stroke(); c.shadowBlur=0;
+      const hl=c.createLinearGradient(cx,cy,cx,cy+30);
+      hl.addColorStop(0,'rgba(255,255,255,0.12)'); hl.addColorStop(1,'transparent');
+      c.fillStyle=hl; roundRect(c,cx+2,cy+2,cardW-4,30,16); c.fill();
+      c.font='bold 18px Georgia'; c.fillStyle=card.labelCol; c.textAlign='center';
+      c.fillText(card.label,cx+cardW/2,cy+40);
+      let valSize=card.big?42:34;
+      c.font=`bold ${valSize}px Georgia`;
+      while(c.measureText(card.value).width>cardW-20&&valSize>18){valSize-=2;c.font=`bold ${valSize}px Georgia`;}
+      c.fillStyle=card.valueCol;
+      if(card.big){c.shadowColor='rgba(255,215,0,0.6)';c.shadowBlur=14;}
+      c.fillText(card.value,cx+cardW/2,cy+40+valSize+18); c.shadowBlur=0;
+      c.font='bold 16px Georgia'; c.fillStyle=card.labelCol; c.globalAlpha=0.75;
+      c.fillText('Galeones',cx+cardW/2,cy+cardH-18); c.globalAlpha=1;
+    });
+    y+=cardH_base+60;
+
+    /* Badge TIPO: COMPRA */
+    const tbW=380,tbH=62,tbX=(W-tbW)/2;
+    const tbGrad=c.createLinearGradient(tbX,y,tbX+tbW,y+tbH);
+    tbGrad.addColorStop(0,'rgba(80,5,5,0.95)'); tbGrad.addColorStop(1,'rgba(110,10,10,0.9)');
+    c.fillStyle=tbGrad; roundRect(c,tbX,y,tbW,tbH,35); c.fill();
+    c.shadowColor='rgba(248,113,113,0.4)'; c.shadowBlur=14;
+    c.strokeStyle='#f87171'; c.lineWidth=2; c.stroke(); c.shadowBlur=0;
+    c.font='bold 26px Georgia'; c.fillStyle='#fca5a5'; c.textAlign='center';
+    c.fillText('🛍️  TIPO: COMPRA  🛍️',W/2,y+42); y+=tbH+44;
+
+    _ornLine(c,W,y,'#8b5cf6',0.55); y+=44;
+
+    /* Código y fecha */
+    c.font='bold 22px Georgia'; c.fillStyle='rgba(255,215,0,0.75)'; c.textAlign='center';
+    c.fillText('CÓDIGO DE TRANSACCIÓN',W/2,y); y+=34;
+    c.font='bold 34px Georgia'; c.fillStyle='#ffd700';
+    c.shadowColor='rgba(255,215,0,0.4)'; c.shadowBlur=10;
+    c.fillText(code,W/2,y); c.shadowBlur=0; y+=44;
+    c.font='bold 20px Georgia'; c.fillStyle='rgba(255,215,0,0.7)';
+    c.fillText('FECHA DE TRANSACCIÓN',W/2,y); y+=30;
+    c.font='bold 24px Georgia'; c.fillStyle='#ffd700';
+    c.fillText(dt.full,W/2,y); y+=50;
+
+    _ornLine(c,W,y,'#ffd700',0.75);
+
+    /* Footer fijo al fondo */
+    const footerY=H-180;
+    const footerGrad=c.createLinearGradient(0,footerY,0,H);
+    footerGrad.addColorStop(0,'rgba(74,32,128,0.35)'); footerGrad.addColorStop(1,'rgba(20,8,40,0.9)');
+    c.fillStyle=footerGrad; c.fillRect(0,footerY,W,H-footerY);
+    c.font='bold 28px Georgia'; c.fillStyle='#ffd700';
+    c.shadowColor='rgba(255,215,0,0.4)'; c.shadowBlur=12; c.textAlign='center';
+    c.fillText('GRAN BANCO ARCANO DE AURORA',W/2,footerY+44); c.shadowBlur=0;
+    c.font='bold 18px Georgia'; c.fillStyle='#c4b5fd';
+    c.fillText('Sistema Económico Oficial del Colegio Mágico Aurora',W/2,footerY+78);
+    c.font='bold 16px Georgia'; c.fillStyle='rgba(252,165,165,0.85)';
+    c.fillText('⚡ Vigilado por el DEMENTOR JULIÁN RIDDLE ⚡',W/2,footerY+116);
+
+    _corner(c,45,45,0); _corner(c,W-45,45,1); _corner(c,45,H-45,2); _corner(c,W-45,H-45,3);
+
+    const ap=document.getElementById('account-receipt-preview');
+    ap.src=rc.toDataURL('image/png'); ap.style.display='block';
+  }
+
+  document.getElementById('r-panel-deposit').style.display='none';
+  document.getElementById('r-panel-purchase').style.display='block';
+  playSound(1000,'sine',.2); showNotif('🛍️ ¡Comprobantes generados!');
+}
+
+
+
+function downloadReceipt(type){
+  const map={deposit:['receipt-canvas','recibo-deposito-aurora.png'],store:['store-receipt-canvas','recibo-tienda-aurora.png'],account:['account-receipt-canvas','recibo-cuenta-aurora.png']};
+  const [cId,fn]=map[type];
+  const rc=document.getElementById(cId);
+  if(!rc.width){showNotif('⚠️ Primero genera el recibo','var(--violet-glow)');return;}
+  const a=document.createElement('a');a.download=fn;a.href=rc.toDataURL('image/png');a.click();
+  playSound(1000,'sine',.2);showNotif('⬇️ ¡Recibo descargado!');
+}
+
+/* ─────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────── */
+document.getElementById('r-prev').addEventListener('input',updateRBalance);
+// Enter on login user → focus password
+document.getElementById('login-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login-pass').focus();});
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+  console.log("🚀 Script cargando...");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAXHBqUHACbye3cKaycuQ44rztI7rna_mI",
+    authDomain: "aurora-banco-d3c21.firebaseapp.com",
+    projectId: "aurora-banco-d3c21",
+    storageBucket: "aurora-banco-d3c21.firebasestorage.app",
+    messagingSenderId: "637553288106",
+    appId: "1:637553288106:web:b2d7d456bd040643b401d3"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  console.log("🔥 Firebase conectado");
+
+  db.collection("pruebas").add({
+    mensaje: "Hola desde Aurora 🔮",
+    fecha: new Date()
+  })
+  .then(() => {
+    console.log("✅ Guardado en Firebase");
+  })
+  .catch((error) => {
+    console.error("❌ Error:", error);
+  });
+</script>
